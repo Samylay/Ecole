@@ -112,6 +112,25 @@
 - [ ] **Q7 / P8-F — create/connect the Chargily account and verify
   - SAMY 2026-09-08: approved
   its live sandbox contract.** Cash remains the working fallback.
+  - BLOCKED 2026-09-12 (autoloop, first formal attempt): "approved" authorizes
+    the work but the task's own first clause — "create/connect the Chargily
+    account" — is an external signup requiring Samy's own identity/business
+    details (KYC), which an agent cannot perform. Confirmed there is no
+    existing account to connect to either: `grep -n "process.env" src/lib/
+    server/payments/chargily.ts src/app/api/admin/payments/route.ts` finds no
+    credential env vars wired anywhere, `ls -la .env*` finds no `.env` file,
+    and `grep -i chargily ~/infra/systemd/ecole.service` is empty — no
+    `CHARGILY_*` key exists anywhere an agent could read to "verify its live
+    sandbox contract" even if account-creation were skipped. The zero-dep
+    webhook/checkout code (`src/lib/server/payments/chargily.ts`) already
+    passes against Chargily's own published example payloads per Q7's
+    predecessor research (`.scratch/payments/chargily-api-contract.md`), but
+    exercising the *live* sandbox needs a real account's API key, which
+    doesn't exist. This task structurally cannot be executed by an unattended
+    agent: Samy must create the Chargily account and provide its sandbox
+    credentials (e.g. via an operator-managed secrets file), after which an
+    agent could wire and verify the live contract. No code changed; tree left
+    clean.
 - [ ] **Q8 — Launch operations closure.** Set a real contact channel for data
   rights, confirm the Prometheus target is loaded, and decide validation,
   error-tracking, and DB-backup cadence/retention.
@@ -512,6 +531,7 @@ under each are called out explicitly and can proceed without waiting.
 
 ## Log
 
+- 2026-09-12 (autoloop) — Q7 BLOCKED (first formal attempt). Re-checked Q6 first: its 2026-09-10 BLOCKED note's cause is unchanged — `ls -la .env*` still finds nothing, `grep -i env ~/infra/systemd/ecole.service` still shows only `NODE_ENV`/`LAYAIDA_DB`, no `LAYAIDA_SMTP_*` anywhere — so per the "unchanged cause is silence" rule wrote nothing new for Q6 and moved to the next unchecked task, Q7. Its own first clause is "create/connect the Chargily account" — an external signup needing Samy's real identity/business KYC, not something an agent can perform — and separately confirmed no account/credentials exist yet to even attempt the "verify its live sandbox contract" half: `grep -n process.env src/lib/server/payments/chargily.ts src/app/api/admin/payments/route.ts` found no `CHARGILY_*` env wiring, `ls -la .env*` found no `.env`, `grep -i chargily ~/infra/systemd/ecole.service` was empty. The zero-dep Chargily webhook/checkout code already passes against Chargily's own published example payloads (prior research in `.scratch/payments/chargily-api-contract.md`), but a live sandbox check needs a real account's API key that doesn't exist anywhere. Added the task's first inline BLOCKED note. No code changed; tree left clean.
 - 2026-09-11 (autoloop) — Q5b closed (bookkeeping, no code change). Q5b is the first unchecked non-NEEDS-USER task under "Current execution queue". A prior mechanical run on 2026-09-10 had already recorded "SAMY 2026-09-10: rejected" against it, but only appended that line without acting on it — the checkbox stayed unchecked, which would have made tonight's run attempt to build renewal notices Samy explicitly declined. Rejected is a decision, not a pending dependency: this is the correct place to stop, not build the feature and not re-attempt it. Ticked the box and added a done-note explaining the close. No code touched, no dependency added, tree left clean, only ROADMAP.md changed.
 - 2026-09-10 (autoloop) — Q6 BLOCKED (first formal attempt). Re-checked Q5b first: its 2026-09-08 BLOCKED note cited two causes, both still true — `grep -n LAYAIDA_SMTP src/lib/server/mailer.ts` still shows dev-log fallback with no configured host, `grep -i env ~/infra/systemd/ecole.service` still shows only `NODE_ENV`/`LAYAIDA_DB`, no `LAYAIDA_SMTP_*`, and Q6 is still unchecked — cause unchanged, so wrote nothing new for Q5b per the "unchanged cause is silence" rule. Landed on Q6, the next unchecked task whose title doesn't literally contain "NEEDS-USER" (Samy's "approved" sub-note authorizes the work but isn't itself a decision gate). Its own text is literally "install real SMTP credentials" — attempted this in good faith and hit a hard wall: no actual credential value (`LAYAIDA_SMTP_HOST/PORT/USER/PASS`) exists anywhere this agent can read. `ls -la .env*` in this repo found nothing; attempting to even read `~/.config/homelab/secrets.env` for a possible stored value was outright refused by this session's own `guard-unattended-secret-read` hook, which quotes the homelab NEVER law verbatim (never touch secrets unattended; if a task needs one, the operator must inject it, not the agent). This matches the global CLAUDE.md rule against touching secrets/.env/live service state unattended, and doing this task also means restarting `ecole.service`, separately forbidden. Concluded this task cannot be executed by an unattended agent under any approval short of the operator directly injecting the credential and restarting the service themselves. Added the task's first inline BLOCKED note. No code or service state changed; tree left clean.
 - 2026-09-08 (autoloop) — Q5b BLOCKED (first formal attempt). Q1-Q5a all `[x]`, so Q5b is the first unchecked non-NEEDS-USER task under "Current execution queue". Its own text names two dependencies and both are genuinely still open: `grep -n LAYAIDA_SMTP src/lib/server/mailer.ts` confirms the mailer supports real SMTP but falls back to dev-log mode without a configured host, and `grep -i env ~/infra/systemd/ecole.service` shows only `NODE_ENV`/`LAYAIDA_DB` — no `LAYAIDA_SMTP_*` anywhere in the service unit or this repo, so Q6 (real SMTP creds) is still unresolved NEEDS-USER. No reminder cadence or email template has been decided anywhere in the roadmap either — a product decision, not something to invent unattended. Added the task's first inline BLOCKED note. No code changed; tree left clean.
