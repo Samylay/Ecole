@@ -156,6 +156,32 @@
 - [ ] **Q9 / P9-T3/T4 — choose recorded-video hosting.** Pick managed
   - SAMY 2026-09-08: approved
   video upload or unlisted YouTube, then implement subject replay.
+  - BLOCKED 2026-09-14 (autoloop, first formal attempt): re-checked Q6/Q7/Q8
+    first — all three unchanged (`ls -la .env*` still empty, `grep -i env
+    ~/infra/systemd/ecole.service` still only `NODE_ENV`/`LAYAIDA_DB`, no
+    `LAYAIDA_SMTP_*`/`CHARGILY_*` anywhere; Chargily account still doesn't
+    exist per the same repo/service greps; Prometheus `ecole` blackbox target
+    confirmed still up via `curl localhost:9090/api/v1/targets`, but the
+    Footer's contact link is still literal `href: "#"` and no validation/
+    error-tracking/backup decision exists anywhere in this roadmap) — wrote
+    nothing new for any of the three per the "unchanged cause is silence"
+    rule. Landed on Q9. The task's own opening clause is literally "Pick
+    managed video upload or unlisted YouTube" — a commercial/vendor choice
+    with real cost implications (`.scratch/live-replay/assets/
+    video-storage-research.md` recommends Bunny Stream + Cloudflare R2 at a
+    real monthly cost, versus free unlisted YouTube), and P9-T4's own text
+    still frames it as an open "Décision de Samy: payer un hébergeur vidéo,
+    ou rester sur YouTube non répertorié." `grep -rn "managed video\|Bunny\|
+    Cloudflare Stream\|video host" ROADMAP.md` finds no such pick recorded
+    anywhere — only the research and the still-open question. "SAMY
+    2026-09-08: approved" is a bare verdict authorizing work on this task,
+    not itself an answer to which hosting option to build against — the same
+    pattern P4-T2's 2026-07-19 and P8-B's original bare-"approved" notes hit
+    before Samy supplied the missing specifics. Picking either option
+    unattended would mean either adding a new paid-vendor dependency
+    (forbidden unattended per CLAUDE.md) or silently assuming "stay on
+    YouTube" on Samy's behalf for a decision his own roadmap text still
+    marks open. No code changed; tree left clean.
 - [ ] **Q10 / P8-I — produce real pilot videos, PDFs, and reviewed
   - SAMY 2026-09-08: approved
   quizzes.**
@@ -550,6 +576,7 @@ under each are called out explicitly and can proceed without waiting.
 
 ## Log
 
+- 2026-09-14 (autoloop) — Q9 BLOCKED (first formal attempt). Re-checked Q6/Q7/Q8 first: all three unchanged since their 2026-09-10/09-12/09-13 notes (`ls -la .env*` still empty, `grep -i env ~/infra/systemd/ecole.service` still only `NODE_ENV`/`LAYAIDA_DB`, no `LAYAIDA_SMTP_*`/`CHARGILY_*`; Chargily account still doesn't exist; Prometheus's `ecole` target confirmed still up via `curl localhost:9090/api/v1/targets`, but Footer's contact link is still `href: "#"` and no validation/error-tracking/backup decision exists in the roadmap) — wrote nothing new for any of the three per the "unchanged cause is silence" rule. Landed on Q9, the next unchecked task without its own BLOCKED note. Its own opening clause is "Pick managed video upload or unlisted YouTube" — a real commercial/vendor decision (research in `.scratch/live-replay/assets/video-storage-research.md` names a paid Bunny Stream + Cloudflare R2 option against free unlisted YouTube), and P9-T4's own text still calls this an open "Décision de Samy." `grep -rn "managed video\|Bunny\|Cloudflare Stream\|video host" ROADMAP.md` confirms no such pick has ever been recorded — only the research and the still-open question. "SAMY 2026-09-08: approved" authorizes doing this task but doesn't itself answer which hosting option to build against, the same bare-verdict pattern P4-T2 and P8-B hit before Samy supplied the missing specifics. Picking either option unattended would mean adding a new paid-vendor dependency (forbidden unattended) or silently deciding "stay on YouTube" on Samy's behalf. Added the task's first inline BLOCKED note. No code changed; tree left clean.
 - 2026-09-13 (autoloop) — Q8 BLOCKED (first formal attempt). Re-checked Q6 and Q7 first: Q6's 2026-09-10 cause is unchanged (`ls -la .env*` still empty, `grep -i env ~/infra/systemd/ecole.service` still only `NODE_ENV`/`LAYAIDA_DB`) and Q7's 2026-09-12 cause is unchanged (no Chargily account/credentials exist anywhere in the repo or service unit) — per the "unchanged cause is silence" rule wrote nothing new for either and moved to Q8. Verified each of Q8's three items live rather than assuming from the P4-T3 log: the Prometheus scrape target is now genuinely live — `curl localhost:9090/api/v1/targets` shows the `ecole` blackbox target with `health: "up"`, and `curl localhost:9090/api/v1/query?query=probe_success{service="ecole"}` returns `1` — so that sub-item is resolved (Samy must have reloaded Prometheus since P4-T3's 2026-08-30 note). The other two items are still open Samy-only decisions: `src/components/Footer.tsx` still has `contact: href: "#"` (no real address to point to), and no validation-approach/error-tracking-product/backup-cadence decision exists anywhere in the roadmap — the exact three items P4-T2's 2026-07-17/07-19 notes already flagged as needing a specific pick, not a blanket approval. Added the task's first inline BLOCKED note recording the resolved sub-item so it isn't re-verified from scratch next time. No code changed; tree left clean.
 - 2026-09-12 (autoloop) — Q7 BLOCKED (first formal attempt). Re-checked Q6 first: its 2026-09-10 BLOCKED note's cause is unchanged — `ls -la .env*` still finds nothing, `grep -i env ~/infra/systemd/ecole.service` still shows only `NODE_ENV`/`LAYAIDA_DB`, no `LAYAIDA_SMTP_*` anywhere — so per the "unchanged cause is silence" rule wrote nothing new for Q6 and moved to the next unchecked task, Q7. Its own first clause is "create/connect the Chargily account" — an external signup needing Samy's real identity/business KYC, not something an agent can perform — and separately confirmed no account/credentials exist yet to even attempt the "verify its live sandbox contract" half: `grep -n process.env src/lib/server/payments/chargily.ts src/app/api/admin/payments/route.ts` found no `CHARGILY_*` env wiring, `ls -la .env*` found no `.env`, `grep -i chargily ~/infra/systemd/ecole.service` was empty. The zero-dep Chargily webhook/checkout code already passes against Chargily's own published example payloads (prior research in `.scratch/payments/chargily-api-contract.md`), but a live sandbox check needs a real account's API key that doesn't exist anywhere. Added the task's first inline BLOCKED note. No code changed; tree left clean.
 - 2026-09-11 (autoloop) — Q5b closed (bookkeeping, no code change). Q5b is the first unchecked non-NEEDS-USER task under "Current execution queue". A prior mechanical run on 2026-09-10 had already recorded "SAMY 2026-09-10: rejected" against it, but only appended that line without acting on it — the checkbox stayed unchecked, which would have made tonight's run attempt to build renewal notices Samy explicitly declined. Rejected is a decision, not a pending dependency: this is the correct place to stop, not build the feature and not re-attempt it. Ticked the box and added a done-note explaining the close. No code touched, no dependency added, tree left clean, only ROADMAP.md changed.
