@@ -132,6 +132,7 @@
     agent could wire and verify the live contract. No code changed; tree left
     clean.
 - [ ] **Q8 — Launch operations closure.** Set a real contact channel for data
+  - SAMY 2026-09-14: approved
   rights, confirm the Prometheus target is loaded, and decide validation,
   error-tracking, and DB-backup cadence/retention.
   - BLOCKED 2026-09-13 (autoloop, first formal attempt): one of the task's
