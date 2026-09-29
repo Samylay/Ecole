@@ -1009,7 +1009,7 @@ export function createPayment(
   courseId: string,
   amount: number,
   method: Payment["method"],
-  recordedBy: number,
+  recordedBy: number | null,
   options: {
     programId?: string | null;
     planId?: string | null;
@@ -1064,6 +1064,25 @@ export function listPaymentsForUser(userId: number): Payment[] {
   return paymentsDb()
     .prepare("SELECT * FROM payments WHERE user_id = ? ORDER BY created_at DESC")
     .all(userId) as Payment[];
+}
+
+/** One pending cash request per learner/program. Prices are never client input. */
+export function requestCashPayment(userId: number, programId: string, planId: string): Payment {
+  const database = paymentsDb();
+  ensureAccessPlanSchema(database);
+  return database.transaction(() => {
+    const program = database.prepare("SELECT 1 FROM subject_programs WHERE id = ? AND active = 1").get(programId);
+    const plan = getAccessPlan(programId, planId);
+    if (!program || !plan) throw new Error("plan_unavailable");
+    const courseId = listSubjectProgramCourseIds(programId).find((id) => {
+      try { validateCourseForSubjectProgram(database, id); return true; } catch { return false; }
+    });
+    if (!courseId) throw new Error("program_empty");
+    const pending = database.prepare("SELECT * FROM payments WHERE user_id = ? AND program_id = ? AND status = 'pending' ORDER BY id LIMIT 1")
+      .get(userId, programId) as Payment | undefined;
+    if (pending) return pending;
+    return createPayment(userId, courseId, plan.amount_dzd, "cash", null, { programId, planId });
+  })();
 }
 
 export type PaymentWithUser = Payment & { user_name: string; user_email: string };

@@ -2,15 +2,10 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
-  Play,
   Check,
   ChevronDown,
-  Star,
   BookOpen,
-  Clock,
-  Users,
   FileText,
   Lock,
   ClipboardCheck,
@@ -28,12 +23,12 @@ import { useAuth } from "@/lib/auth-context";
 import { useLiveSessions } from "@/lib/useLiveSessions";
 import { formatNumber } from "@/lib/i18n";
 import {
-  getCourseExtras,
   subjectColors,
   subjectIcons,
   teacherSlug,
 } from "@/lib/data";
 import { useContent } from "@/lib/content-context";
+import { usePrograms } from "@/lib/usePrograms";
 import {
   computeChapterMastery,
   computeCourseMasteryPercent,
@@ -51,27 +46,25 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
   const { courseId } = use(params);
   const { locale, t, dir } = useLocale();
   const { user, isLoading } = useAuth();
-  const { getCourse, getAllLessons, chapterHasQuiz, refresh } = useContent();
-  const router = useRouter();
+  const { getCourse, getAllLessons, chapterHasQuiz, refresh, isFreeCourse, canAccessCourse, loading: contentLoading } = useContent();
+  const { programs, loading: programsLoading } = usePrograms();
   const { showToast } = useToast();
   const [enrolled, setEnrolled] = useState(false);
+  const [enrolling, setEnrolling] = useState(false);
   const liveSessions = useLiveSessions(courseId, enrolled);
   const [completedIds, setCompletedIds] = useState<Set<string>>(new Set());
   const [openChapter, setOpenChapter] = useState<string | null>(null);
   const course = getCourse(courseId);
 
-  useEffect(() => {
-    if (!isLoading && !user) router.push("/signin");
-  }, [user, isLoading, router]);
 
   useEffect(() => {
     migrateLegacyProgress();
-    setEnrolled(isEnrolled(courseId));
+    setEnrolled(isFreeCourse(courseId) ? isEnrolled(courseId) : canAccessCourse(courseId));
     setCompletedIds(getCompletedLessonIds(courseId));
     setOpenChapter(getCourse(courseId)?.chapters[0]?.id ?? null);
-  }, [courseId, getCourse]);
+  }, [courseId, getCourse, isFreeCourse, canAccessCourse]);
 
-  if (isLoading || !user) {
+  if (isLoading || contentLoading || programsLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-bg">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
@@ -95,11 +88,10 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
   }
 
   const colors = subjectColors[course.subject];
-  const extras = getCourseExtras(course.id);
-  const prerequisite = extras.prerequisiteId ? getCourse(extras.prerequisiteId) : null;
+  const free = isFreeCourse(course.id);
   const allLessons = getAllLessons(course);
   const firstLesson = allLessons[0];
-  const progress = allLessons.length ? Math.round((completedIds.size / allLessons.length) * 100) : 0;
+  const progress = allLessons.length ? Math.round((allLessons.filter((lesson) => completedIds.has(lesson.id)).length / allLessons.length) * 100) : 0;
   const wrongQuestions = getWrongQuestions();
   const chapterMastery = new Map(
     course.chapters.map((chapter) => {
@@ -124,6 +116,7 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
   const slug = teacherSlug(course.instructor.name);
 
   const handleEnroll = async () => {
+    setEnrolling(true);
     // T7-1: enrolment is granted server-side; the UI only reflects the answer.
     const granted = await enroll(courseId);
     if (granted) {
@@ -133,24 +126,22 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
     } else {
       showToast(t.states.errorTitle);
     }
+    setEnrolling(false);
   };
 
-  // Ratings histogram derived from the average (mock data has no per-star counts).
-  const histogram = [5, 4, 3, 2, 1].map((stars) => {
-    const dist = Math.max(0, 1 - Math.abs(course.rating - stars) / 1.6);
-    return { stars, pct: Math.round(dist * 100) };
-  });
-  const histTotal = histogram.reduce((s, h) => s + h.pct, 0) || 1;
-
-  const cta = enrolled ? (
-    <ButtonLink href={`/course/${course.id}/lesson/${firstLesson?.id}`} className="w-full">
+  const nextLesson = allLessons.find((lesson) => !completedIds.has(lesson.id)) ?? firstLesson;
+  const sellable = programs.some((program) => program.courseIds.includes(course.id) && program.plans.length > 0);
+  const cta = !user ? (
+    <ButtonLink href={`/signin?next=${encodeURIComponent(`/course/${course.id}`)}`} className="w-full">{t.nav.signIn}</ButtonLink>
+  ) : enrolled && nextLesson ? (
+    <ButtonLink href={`/course/${course.id}/lesson/${nextLesson.id}`} className="w-full">
       {completedIds.size > 0 ? t.course.continueLearning : t.course.startFirstLesson}
     </ButtonLink>
-  ) : (
-    <Button onClick={handleEnroll} className="w-full">
-      {t.course.enrollFree}
-    </Button>
-  );
+  ) : enrolled ? <p className="text-[15px] text-muted">{t.platform.emptyCourse}</p> : free && firstLesson ? (
+    <Button onClick={handleEnroll} loading={enrolling} className="w-full">{t.course.enrollFree}</Button>
+  ) : sellable ? (
+    <ButtonLink href={`/courses?subject=${course.subject}`} className="w-full">{t.platform.choosePlan}</ButtonLink>
+  ) : <p className="text-[15px] text-muted">{t.platform.noPlan}</p>;
 
   return (
     <div className="flex min-h-screen flex-col bg-bg pb-24 lg:pb-0">
@@ -170,13 +161,13 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
                     <span aria-hidden="true">{subjectIcons[course.subject]}</span> {t.subjects[course.subject]}
                   </Badge>
                   <Badge className="bg-surface text-slate">{t.levels[course.level]}</Badge>
-                  <Badge className="bg-success-soft text-success">{t.course.free}</Badge>
+                  <Badge className={free ? "bg-success-soft text-success" : "bg-primary-soft text-primary"}>{free ? t.course.free : t.platform.paidAccess}</Badge>
                 </div>
                 <h1 className="mt-4 text-[30px] font-semibold leading-tight text-ink">{course.title[locale]}</h1>
                 <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate">{course.description[locale]}</p>
 
                 {/* Instructor → public teacher page */}
-                <Link
+                {!free && <Link
                   href={`/teacher/${slug}`}
                   className="group mt-5 inline-flex items-center gap-3 rounded-pill bg-surface/70 py-1.5 pe-4 ps-1.5 transition-colors duration-[var(--duration-base)] hover:bg-surface"
                 >
@@ -187,7 +178,7 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
                     {course.instructor.name}
                   </span>
                   <ArrowUpRight className={`h-4 w-4 text-muted ${dir === "rtl" ? "-scale-x-100" : ""}`} aria-hidden="true" />
-                </Link>
+                </Link>}
 
                 {/* Stats */}
                 <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-slate">
@@ -195,18 +186,7 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
                     <BookOpen className="h-4 w-4" aria-hidden="true" />
                     {formatNumber(locale, course.totalLessons)} {t.course.lessons}
                   </span>
-                  <span className="flex items-center gap-1.5">
-                    <Clock className="h-4 w-4" aria-hidden="true" />
-                    {formatNumber(locale, course.totalHours)} {t.course.hours}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Users className="h-4 w-4" aria-hidden="true" />
-                    {formatNumber(locale, course.studentCount)} {t.course.students}
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Star className="h-4 w-4 fill-warning text-warning" aria-hidden="true" />
-                    {formatNumber(locale, course.rating)}
-                  </span>
+
                 </div>
 
                 {liveSessions.map((session) => (
@@ -226,30 +206,12 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
                   </div>
                 )}
 
-                {/* Prerequisite chip */}
-                {prerequisite && (
-                  <Link
-                    href={`/course/${prerequisite.id}`}
-                    className="mt-5 inline-flex items-center gap-2 rounded-pill border border-border bg-surface px-4 py-2 text-[13px] font-medium text-slate transition-colors duration-[var(--duration-base)] hover:border-primary hover:text-primary"
-                  >
-                    <span className="text-muted">{t.course.prerequisite} :</span>
-                    {prerequisite.title[locale]}
-                    <ArrowUpRight className={`h-3.5 w-3.5 ${dir === "rtl" ? "-scale-x-100" : ""}`} aria-hidden="true" />
-                  </Link>
-                )}
+
               </div>
 
               {/* Preview video card + enroll CTA (desktop) */}
               <div className="lg:-mb-20">
                 <div className="overflow-hidden rounded-card border border-border bg-surface shadow-lift">
-                  <div className={`relative flex aspect-video items-center justify-center ${colors.bg}`}>
-                    <span className="flex h-14 w-14 items-center justify-center rounded-pill bg-surface/90 shadow-card">
-                      <Play className={`h-6 w-6 ${colors.text} ${dir === "rtl" ? "-scale-x-100" : ""}`} fill="currentColor" aria-hidden="true" />
-                    </span>
-                    <span className="absolute bottom-3 start-3 rounded-chip bg-ink/70 px-2 py-0.5 font-mono text-[11px] text-white">
-                      {t.course.previewVideo}
-                    </span>
-                  </div>
                   <div className="p-5">
                     {cta}
                     {enrolled && completedIds.size > 0 && (
@@ -270,10 +232,7 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
                         <dt className="text-muted">{t.course.lessons}</dt>
                         <dd className="font-mono font-medium text-ink">{formatNumber(locale, course.totalLessons)}</dd>
                       </div>
-                      <div className="flex justify-between">
-                        <dt className="text-muted">{t.course.hours}</dt>
-                        <dd className="font-mono font-medium text-ink">{formatNumber(locale, course.totalHours)}</dd>
-                      </div>
+
                     </dl>
                   </div>
                 </div>
@@ -291,12 +250,12 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
                   {t.course.whatYouWillLearn}
                 </h2>
                 <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {extras.outcomes.map((outcome, i) => (
+                  {course.chapters.map((chapter, i) => (
                     <li key={i} className="flex items-start gap-3 rounded-card border border-border bg-surface p-4">
                       <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-success-soft text-success">
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
-                      <span className="text-[15px] text-slate">{outcome[locale]}</span>
+                      <span className="text-[15px] text-slate">{chapter.title[locale]}</span>
                     </li>
                   ))}
                 </ul>
@@ -350,7 +309,7 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
                             {chapter.lessons.map((lesson, lIdx) => {
                               const done = completedIds.has(lesson.id);
                               const isPreview = chIdx === 0 && lIdx === 0;
-                              const accessible = enrolled || isPreview;
+                              const accessible = enrolled || (free && isPreview);
                               const rowContent = (
                                 <>
                                   <span
@@ -365,13 +324,13 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
                                       {lesson.title[locale]}
                                     </span>
                                   </span>
-                                  {isPreview && !enrolled && (
+                                  {free && isPreview && !enrolled && (
                                     <Badge className="bg-primary-soft text-primary-hover dark:text-primary">{t.course.preview}</Badge>
                                   )}
                                   {lesson.documents && lesson.documents.length > 0 && (
                                     <FileText className="h-4 w-4 shrink-0 text-faint" aria-hidden="true" />
                                   )}
-                                  <span className="shrink-0 font-mono text-[11px] text-faint">{lesson.duration}</span>
+                                  <span className="shrink-0 font-mono text-[11px] text-faint">{lesson.videoUrl ? lesson.duration : ""}</span>
                                   {!accessible && (
                                     <>
                                       <Lock className="h-4 w-4 shrink-0 text-faint" aria-hidden="true" />
@@ -438,65 +397,7 @@ export default function CoursePage({ params }: { params: Promise<{ courseId: str
                 </div>
               </section>
 
-              {/* Ratings + reviews */}
-              {extras.reviews.length > 0 && (
-                <section aria-labelledby="reviews-heading">
-                  <h2 id="reviews-heading" className="text-[22px] font-semibold text-ink">
-                    {t.course.reviews}
-                  </h2>
-                  <div className="mt-4 grid gap-6 md:grid-cols-[220px_1fr]">
-                    {/* Histogram */}
-                    <div className="rounded-card border border-border bg-surface p-5">
-                      <p className="font-mono text-[30px] font-semibold text-ink">{formatNumber(locale, course.rating)}</p>
-                      <div className="mt-1 flex" aria-label={`${course.rating} / 5`}>
-                        {[1, 2, 3, 4, 5].map((s) => (
-                          <Star
-                            key={s}
-                            className={`h-4 w-4 ${s <= Math.round(course.rating) ? "fill-warning text-warning" : "text-mist"}`}
-                            aria-hidden="true"
-                          />
-                        ))}
-                      </div>
-                      <p className="mt-1 text-[13px] text-muted">
-                        {formatNumber(locale, course.studentCount)} {t.course.ratings}
-                      </p>
-                      <div className="mt-4 space-y-1.5">
-                        {histogram.map((h) => (
-                          <div key={h.stars} className="flex items-center gap-2">
-                            <span className="w-3 font-mono text-[11px] text-muted">{formatNumber(locale, h.stars)}</span>
-                            <div className="h-1.5 flex-1 overflow-hidden rounded-pill bg-mist">
-                              <div
-                                className="h-full rounded-pill bg-warning"
-                                style={{ width: `${Math.round((h.pct / histTotal) * 100) * 2.2}%` }}
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    {/* Review cards */}
-                    <div className="space-y-4">
-                      {extras.reviews.map((review, i) => (
-                        <div key={i} className="rounded-card border border-border bg-surface p-5">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[15px] font-semibold text-ink">{review.author}</span>
-                            <span className="flex" aria-label={`${review.rating} / 5`}>
-                              {[1, 2, 3, 4, 5].map((s) => (
-                                <Star
-                                  key={s}
-                                  className={`h-3.5 w-3.5 ${s <= review.rating ? "fill-warning text-warning" : "text-mist"}`}
-                                  aria-hidden="true"
-                                />
-                              ))}
-                            </span>
-                          </div>
-                          <p className="mt-2 text-[15px] leading-relaxed text-slate">{review.text[locale]}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              )}
+
             </div>
             <div aria-hidden="true" className="hidden lg:block" />
           </div>

@@ -38,7 +38,8 @@ export default function MyCoursesPage() {
       .filter((c): c is Course => Boolean(c))
       .map((course) => {
         const total = getAllLessons(course).length;
-        const done = getCompletedLessonIds(course.id).size;
+        const completedIds = getCompletedLessonIds(course.id);
+        const done = getAllLessons(course).filter((lesson) => completedIds.has(lesson.id)).length;
         return { course, progress: total ? Math.round((done / total) * 100) : 0 };
       });
     setEnrolled(items);

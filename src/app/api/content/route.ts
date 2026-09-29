@@ -49,7 +49,7 @@ export async function GET() {
       protectedQuizzes,
       databaseCourseIds,
       archivedIds,
-    });
+    }, { headers: { "Cache-Control": "private, no-store" } });
   } catch {
     const metadata = seedCourses.map((course) => ({
       ...course,
@@ -58,6 +58,6 @@ export async function GET() {
         lessons: chapter.lessons.map(({ videoUrl: _videoUrl, documents: _documents, ...lesson }) => lesson),
       })),
     }));
-    return NextResponse.json({ success: true, courses: metadata, protectedCourses: [], protectedQuizzes: {}, fallback: true });
+    return NextResponse.json({ success: true, courses: metadata, protectedCourses: [], protectedQuizzes: {}, fallback: true }, { headers: { "Cache-Control": "private, no-store" } });
   }
 }

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Bell, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
 import { useAuth } from "@/lib/auth-context";
 import { useToast } from "@/components/Toast";
@@ -31,7 +31,6 @@ export default function OnboardingPage() {
   const [academicStream, setAcademicStream] = useState<AcademicStream | undefined>(undefined);
   const [subjects, setSubjects] = useState<Subject[]>([...SUBJECTS]);
   const [goal, setGoal] = useState<(typeof GOALS)[number]["id"]>("regular");
-  const [reminders, setReminders] = useState(true);
   const gradeGroupRef = useRef<HTMLDivElement>(null);
   const goalGroupRef = useRef<HTMLDivElement>(null);
 
@@ -50,7 +49,7 @@ export default function OnboardingPage() {
       subjects: useDefaults ? [...SUBJECTS] : subjects.length ? subjects : [...SUBJECTS],
       academicStream: useDefaults || !isHighGrade ? undefined : academicStream,
       weeklyGoal: target,
-      reminders: useDefaults ? true : reminders,
+      reminders: false,
       onboarded: true,
     });
     showToast(t.onboarding.welcomeToast);
@@ -239,33 +238,7 @@ export default function OnboardingPage() {
                 })}
               </div>
 
-              <div className="flex items-center justify-between rounded-card border border-border bg-surface p-4">
-                <div className="flex items-center gap-3">
-                  <Bell className="h-5 w-5 text-muted" aria-hidden="true" />
-                  <div>
-                    <span className="block text-[15px] font-medium text-ink">{t.onboarding.reminders}</span>
-                    <span className="block text-[13px] text-muted">{t.onboarding.remindersDesc}</span>
-                  </div>
-                </div>
-                <button
-                  role="switch"
-                  aria-checked={reminders}
-                  aria-label={t.onboarding.reminders}
-                  onClick={() => setReminders(!reminders)}
-                  className={`relative h-7 w-12 shrink-0 rounded-pill transition-colors duration-[var(--duration-base)] ${
-                    reminders ? "bg-primary" : "bg-mist"
-                  }`}
-                >
-                  <span
-                    className="absolute start-1 top-1 h-5 w-5 rounded-pill bg-white transition-transform duration-[var(--duration-base)] ease-[var(--ease-out-custom)]"
-                    style={{
-                      transform: reminders
-                        ? `translateX(${dir === "rtl" ? "-" : ""}1.25rem)`
-                        : "translateX(0)",
-                    }}
-                  />
-                </button>
-              </div>
+
             </div>
           )}
         </div>

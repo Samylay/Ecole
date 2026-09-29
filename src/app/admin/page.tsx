@@ -10,7 +10,7 @@ import { Navbar } from "@/components/Navbar";
 import { LocalizedField, LocalizedValue } from "@/components/teacher/LocalizedField";
 import { useToast } from "@/components/Toast";
 import { useAuth } from "@/lib/auth-context";
-import { courses } from "@/lib/data";
+import { useContent } from "@/lib/content-context";
 import { formatNumber } from "@/lib/i18n";
 import { useLocale } from "@/lib/locale-context";
 
@@ -24,6 +24,8 @@ type PendingPayment = {
   method: "cash" | "chargily";
   status: "pending";
   created_at: number;
+  program_id: string | null;
+  plan_id: string | null;
 };
 
 type AccessPeriod = "annual" | "term" | "monthly" | "installment";
@@ -53,19 +55,31 @@ const EMPTY_LOCALIZED: LocalizedValue = { fr: "", en: "", ar: "" };
 
 export default function AdminPage() {
   const { user, isLoading } = useAuth();
+  const { courses, isFreeCourse } = useContent();
+  const authoredCourses = courses.filter((course) => !isFreeCourse(course.id));
+  const [emailLogin, setEmailLogin] = useState(false);
+  useEffect(() => { fetch("/api/auth/options").then((response) => response.json()).then((data) => setEmailLogin(data.emailLogin === true)).catch(() => {}); }, []);
   const { locale, t } = useLocale();
   const { showToast } = useToast();
   const router = useRouter();
   const [payments, setPayments] = useState<PendingPayment[]>([]);
+  const [paymentsLoading, setPaymentsLoading] = useState(true);
+  const [paymentsError, setPaymentsError] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [courseId, setCourseId] = useState(courses[0]?.id ?? "");
+  const [courseId, setCourseId] = useState("");
+  useEffect(() => {
+    const available = courses.filter((course) => !isFreeCourse(course.id));
+    if (!available.some((course) => course.id === courseId)) setCourseId(available[0]?.id ?? "");
+  }, [courses, isFreeCourse, courseId]);
   const [amount, setAmount] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [markingId, setMarkingId] = useState<number | null>(null);
   const [formError, setFormError] = useState("");
 
   const [programs, setPrograms] = useState<SubjectProgram[]>([]);
+  const [programsLoading, setProgramsLoading] = useState(true);
+  const [programsError, setProgramsError] = useState(false);
   const [programId, setProgramId] = useState("");
   const [programSubject, setProgramSubject] = useState<"math" | "physics" | "biology">("math");
   const [programLevel, setProgramLevel] = useState<"middle" | "high">("high");
@@ -79,25 +93,29 @@ export default function AdminPage() {
   const [busyProgramId, setBusyProgramId] = useState<string | null>(null);
 
   const loadPayments = useCallback(async () => {
+    setPaymentsLoading(true);
+    setPaymentsError(false);
     try {
-      const response = await fetch("/api/admin/payments");
-      if (!response.ok) return;
+      const response = await fetch("/api/admin/payments", { cache: "no-store" });
+      if (!response.ok) throw new Error("payments_request_failed");
       const data = await response.json();
       setPayments(data.payments ?? []);
     } catch {
-      // The list stays usable with its last successful state while offline.
-    }
+      setPaymentsError(true);
+    } finally { setPaymentsLoading(false); }
   }, []);
 
   const loadPrograms = useCallback(async () => {
+    setProgramsLoading(true);
+    setProgramsError(false);
     try {
-      const response = await fetch("/api/admin/subject-programs");
-      if (!response.ok) return;
+      const response = await fetch("/api/admin/subject-programs", { cache: "no-store" });
+      if (!response.ok) throw new Error("programs_request_failed");
       const data = await response.json();
       setPrograms(data.programs ?? []);
     } catch {
-      // The list stays usable with its last successful state while offline.
-    }
+      setProgramsError(true);
+    } finally { setProgramsLoading(false); }
   }, []);
 
   useEffect(() => {
@@ -231,7 +249,7 @@ export default function AdminPage() {
   const handleAddPlan = async (targetProgramId: string) => {
     const form = planForms[targetProgramId] ?? { period: "annual" as AccessPeriod, amount: "" };
     const amountDzd = Math.round(Number(form.amount) * 100);
-    if (!Number.isFinite(amountDzd) || amountDzd < 0) {
+    if (!form.amount.trim() || !Number.isFinite(amountDzd) || amountDzd < 0) {
       showToast(t.admin.invalidForm);
       return;
     }
@@ -278,7 +296,7 @@ export default function AdminPage() {
   };
 
   const handleLinkCourse = async (targetProgramId: string) => {
-    const targetCourseId = linkCourseForms[targetProgramId] ?? courses[0]?.id ?? "";
+    const targetCourseId = linkCourseForms[targetProgramId] ?? authoredCourses[0]?.id ?? "";
     if (!targetCourseId) return;
     setBusyProgramId(targetProgramId);
     try {
@@ -315,8 +333,8 @@ export default function AdminPage() {
         <h1 className="text-[22px] font-semibold text-ink">{t.admin.title}</h1>
         <p className="mt-1 text-[15px] text-muted">{t.admin.subtitle}</p>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-          <form onSubmit={handleCreate} className="rounded-card border border-border bg-surface p-6 shadow-card">
+        <div className={`mt-8 grid gap-8 ${emailLogin ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]" : ""}`}>
+          {emailLogin && <form onSubmit={handleCreate} className="rounded-card border border-border bg-surface p-6 shadow-card">
             <div className="flex items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-pill bg-primary-soft text-primary-hover dark:text-primary">
                 <UserPlus className="h-5 w-5" aria-hidden="true" />
@@ -329,7 +347,7 @@ export default function AdminPage() {
               <div>
                 <label htmlFor="admin-course" className="mb-1.5 block text-[13px] font-medium text-slate">{t.admin.course}</label>
                 <select id="admin-course" value={courseId} onChange={(e) => setCourseId(e.target.value)} className="h-12 w-full rounded-input border-[1.5px] border-mist bg-surface px-4 text-[15px] text-ink transition-colors duration-[var(--duration-base)] focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary-soft">
-                  {courses.map((course) => <option key={course.id} value={course.id}>{course.title[locale]}</option>)}
+                  {authoredCourses.map((course) => <option key={course.id} value={course.id}>{course.title[locale]}</option>)}
                 </select>
               </div>
               <Input label={t.admin.amount} type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} required />
@@ -337,14 +355,15 @@ export default function AdminPage() {
               {formError && <p role="alert" className="text-[13px] font-medium text-error">{formError}</p>}
               <Button type="submit" loading={submitting} className="w-full">{t.admin.createAndRecord}</Button>
             </div>
-          </form>
+          </form>}
 
           <section aria-labelledby="pending-payments-title">
             <div className="flex items-center gap-3">
               <Banknote className="h-5 w-5 text-primary" aria-hidden="true" />
               <h2 id="pending-payments-title" className="text-[17px] font-semibold text-ink">{t.admin.pendingPayments}</h2>
+              <Button variant="ghost" loading={paymentsLoading} onClick={() => void loadPayments()}>{t.platform.refresh}</Button>
             </div>
-            {payments.length === 0 ? (
+            {paymentsLoading ? <p role="status" className="mt-4 text-muted">{t.common.loading}</p> : paymentsError ? <p role="alert" className="mt-4 text-error">{t.platform.loadError}</p> : payments.length === 0 ? (
               <div className="mt-4 rounded-card border border-border bg-surface p-6 text-center">
                 <p className="text-[15px] font-semibold text-ink">{t.admin.noPendingTitle}</p>
                 <p className="mt-1 text-[13px] text-muted">{t.admin.noPendingBody}</p>
@@ -359,9 +378,10 @@ export default function AdminPage() {
                         <div>
                           <p className="text-[15px] font-semibold text-ink">{payment.user_name}</p>
                           <p className="text-[13px] text-muted">{payment.user_email}</p>
-                          <p className="mt-2 text-[13px] text-slate">{course?.title[locale] ?? payment.course_id}</p>
+                          <p className="mt-2 text-[13px] text-slate">{programs.find((program) => program.id === payment.program_id)?.[`title_${locale}`] ?? course?.title[locale] ?? payment.course_id}</p>
+                          <p className="mt-1 text-[13px] text-muted">{t.platform.paymentReference}: {formatNumber(locale, payment.id)}</p>
                           <p className="mt-1 font-mono text-[11px] font-medium text-ink">
-                            {formatNumber(locale, payment.amount / 100)} DA · {t.admin.cash} · {t.admin.pending}
+                            {new Intl.NumberFormat(locale, { style: "currency", currency: "DZD" }).format(payment.amount / 100)} · {t.admin.cash} · {t.admin.pending}
                           </p>
                         </div>
                         <Button onClick={() => void handleMarkPaid(payment.id)} loading={markingId === payment.id} size="sm" className="min-h-11">
@@ -385,6 +405,7 @@ export default function AdminPage() {
               <h2 className="text-[17px] font-semibold text-ink">{t.admin.programsTitle}</h2>
               <p className="text-[13px] text-muted">{t.admin.programsSubtitle}</p>
             </div>
+            <Button variant="ghost" loading={programsLoading} onClick={() => void loadPrograms()}>{t.platform.refresh}</Button>
           </div>
 
           <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
@@ -417,7 +438,7 @@ export default function AdminPage() {
               </div>
             </form>
 
-            {programs.length === 0 ? (
+            {programsLoading ? <p role="status" className="text-muted">{t.common.loading}</p> : programsError ? <p role="alert" className="text-error">{t.platform.loadError}</p> : programs.length === 0 ? (
               <div className="rounded-card border border-border bg-surface p-6 text-center">
                 <p className="text-[15px] font-semibold text-ink">{t.admin.noProgramsTitle}</p>
                 <p className="mt-1 text-[13px] text-muted">{t.admin.noProgramsBody}</p>
@@ -426,11 +447,11 @@ export default function AdminPage() {
               <ul className="space-y-4">
                 {programs.map((program) => {
                   const planForm = planForms[program.id] ?? { period: "annual" as AccessPeriod, amount: "" };
-                  const linkedCourseId = linkCourseForms[program.id] ?? courses[0]?.id ?? "";
+                  const linkedCourseId = linkCourseForms[program.id] ?? authoredCourses[0]?.id ?? "";
                   const busy = busyProgramId === program.id;
                   return (
                     <li key={program.id} className="rounded-card border border-border bg-surface p-5 shadow-card">
-                      <p className="text-[15px] font-semibold text-ink">{program.title_fr}</p>
+                      <p className="text-[15px] font-semibold text-ink">{program[`title_${locale}`]}</p>
                       <p className="font-mono text-[11px] text-faint">{program.id} · {program.subject} · {program.level}{program.stream ? ` · ${program.stream}` : ""}</p>
 
                       <div className="mt-4">
@@ -439,7 +460,7 @@ export default function AdminPage() {
                           {program.plans.map((plan) => (
                             <li key={plan.id} className="flex items-center justify-between gap-3 rounded-input border border-border px-3 py-2">
                               <span className="font-mono text-[13px] text-ink">
-                                {periodLabels[plan.period]} · {formatNumber(locale, plan.amount_dzd / 100)} DA
+                                {periodLabels[plan.period]} · {new Intl.NumberFormat(locale, { style: "currency", currency: "DZD" }).format(plan.amount_dzd / 100)}
                               </span>
                               <Button size="sm" variant="secondary" loading={busy} onClick={() => void handleTogglePlan(program.id, plan.id, plan.active === 0)}>
                                 {plan.active === 1 ? t.admin.deactivate : t.admin.activate}
@@ -452,7 +473,7 @@ export default function AdminPage() {
                             aria-label={t.admin.period}
                             value={planForm.period}
                             onChange={(e) => setPlanForms((current) => ({ ...current, [program.id]: { ...planForm, period: e.target.value as AccessPeriod } }))}
-                            className="h-11 rounded-input border-[1.5px] border-mist bg-surface px-3 text-[13px] text-ink focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary-soft"
+                            className="h-11 w-full min-w-0 rounded-input border-[1.5px] border-mist bg-surface px-3 text-[13px] text-ink focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary-soft"
                           >
                             <option value="annual">{t.admin.periodAnnual}</option>
                             <option value="term">{t.admin.periodTerm}</option>
@@ -486,12 +507,12 @@ export default function AdminPage() {
                               id={`link-course-${program.id}`}
                               value={linkedCourseId}
                               onChange={(e) => setLinkCourseForms((current) => ({ ...current, [program.id]: e.target.value }))}
-                              className="h-11 rounded-input border-[1.5px] border-mist bg-surface px-3 text-[13px] text-ink focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary-soft"
+                              className="h-11 w-full min-w-0 rounded-input border-[1.5px] border-mist bg-surface px-3 text-[13px] text-ink focus:border-primary focus:outline-none focus:ring-[3px] focus:ring-primary-soft"
                             >
-                              {courses.map((course) => <option key={course.id} value={course.id}>{course.title[locale]}</option>)}
+                              {authoredCourses.map((course) => <option key={course.id} value={course.id}>{course.title[locale]}</option>)}
                             </select>
                           </div>
-                          <Button size="sm" loading={busy} onClick={() => void handleLinkCourse(program.id)}>{t.admin.link}</Button>
+                          <Button size="sm" loading={busy} disabled={!linkedCourseId} onClick={() => void handleLinkCourse(program.id)}>{t.admin.link}</Button>
                         </div>
                       </div>
                     </li>

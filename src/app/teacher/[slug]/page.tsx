@@ -1,35 +1,29 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
-import { Star, Users, BookOpen, Check, Plus } from "lucide-react";
+import { use } from "react";
+import { BookOpen } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CourseCard } from "@/components/CourseCard";
-import { Button, ButtonLink } from "@/components/Button";
+import { ButtonLink } from "@/components/Button";
 import { useLocale } from "@/lib/locale-context";
 import { formatNumber } from "@/lib/i18n";
 import { teacherSlug } from "@/lib/data";
 import { useContent } from "@/lib/content-context";
-import { isFollowingTeacher, toggleFollowTeacher } from "@/lib/progress";
 
 export default function TeacherPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
   const { locale, t } = useLocale();
-  const { courses } = useContent();
-  const [following, setFollowing] = useState(false);
-  const taughtCourses = courses.filter((course) => teacherSlug(course.instructor.name) === slug);
+  const { courses, isFreeCourse, loading } = useContent();
+  const taughtCourses = courses.filter((course) => !isFreeCourse(course.id) && teacherSlug(course.instructor.name) === slug);
   const teacher = taughtCourses.length > 0
     ? {
         instructor: taughtCourses[0].instructor,
         courses: taughtCourses,
-        studentCount: taughtCourses.reduce((sum, course) => sum + course.studentCount, 0),
-        rating: taughtCourses.reduce((sum, course) => sum + course.rating, 0) / taughtCourses.length,
       }
     : null;
 
-  useEffect(() => {
-    setFollowing(isFollowingTeacher(slug));
-  }, [slug]);
+  if (loading) return <p role="status" className="p-8 text-muted">{t.common.loading}</p>;
 
   if (!teacher) {
     return (
@@ -46,7 +40,7 @@ export default function TeacherPage({ params }: { params: Promise<{ slug: string
     );
   }
 
-  const { instructor, courses: taught, studentCount, rating } = teacher;
+  const { instructor, courses: taught } = teacher;
 
   return (
     <div className="flex min-h-screen flex-col bg-bg">
@@ -67,33 +61,11 @@ export default function TeacherPage({ params }: { params: Promise<{ slug: string
                 <h1 className="text-[30px] font-semibold leading-tight">{instructor.name}</h1>
                 <p className="mt-2 max-w-xl text-[15px] text-faint">{instructor.bio[locale]}</p>
               </div>
-              <Button
-                variant={following ? "secondary" : "primary"}
-                onClick={() => setFollowing(toggleFollowTeacher(slug))}
-              >
-                {following ? (
-                  <>
-                    <Check className="h-4 w-4" aria-hidden="true" />
-                    {t.teacher.following}
-                  </>
-                ) : (
-                  <>
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                    {t.teacher.follow}
-                  </>
-                )}
-              </Button>
+
             </div>
 
             {/* Stats */}
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
-              <div className="flex items-center gap-3">
-                <Users className="h-5 w-5 text-faint" aria-hidden="true" />
-                <div>
-                  <dd className="font-mono text-[17px] font-semibold">{formatNumber(locale, studentCount)}</dd>
-                  <dt className="text-[11px] font-medium uppercase tracking-wide text-faint">{t.teacher.students}</dt>
-                </div>
-              </div>
               <div className="flex items-center gap-3">
                 <BookOpen className="h-5 w-5 text-faint" aria-hidden="true" />
                 <div>
@@ -101,13 +73,7 @@ export default function TeacherPage({ params }: { params: Promise<{ slug: string
                   <dt className="text-[11px] font-medium uppercase tracking-wide text-faint">{t.teacher.courses}</dt>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <Star className="h-5 w-5 fill-warning text-warning" aria-hidden="true" />
-                <div>
-                  <dd className="font-mono text-[17px] font-semibold">{formatNumber(locale, Math.round(rating * 10) / 10)}</dd>
-                  <dt className="text-[11px] font-medium uppercase tracking-wide text-faint">{t.teacher.rating}</dt>
-                </div>
-              </div>
+
             </dl>
           </div>
         </section>

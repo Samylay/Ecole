@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -22,6 +22,10 @@ export default function SignInPage() {
   const [magicLoading, setMagicLoading] = useState(false);
   const [magicSent, setMagicSent] = useState(false);
   const [magicError, setMagicError] = useState("");
+  const [emailLogin, setEmailLogin] = useState(false);
+  useEffect(() => {
+    fetch("/api/auth/options").then((response) => response.json()).then((data) => setEmailLogin(data.emailLogin === true)).catch(() => {});
+  }, []);
 
   // T7-3: passwordless entry point — email a single-use magic link.
   const handleMagicLink = async () => {
@@ -70,7 +74,9 @@ export default function SignInPage() {
     const result = await login(email, password);
     setLoading(false);
     if (result.success) {
-      router.push("/dashboard");
+      const next = new URLSearchParams(window.location.search).get("next");
+      const target = next && /^\/(?:course\/|courses(?:\?|$)|dashboard$|my-courses$|resources$)/.test(next) ? next : "/dashboard";
+      router.push(target);
     } else {
       setFormError(t.auth.invalidCredentials);
     }
@@ -83,11 +89,10 @@ export default function SignInPage() {
         <div className="hidden flex-col justify-between bg-ink p-10 text-bg dark:bg-bg dark:text-ink md:flex">
           <Link href="/" className="flex items-center gap-2" aria-label="Layaida">
             <Image src="/logo.png" alt="" width={36} height={36} className="rounded-chip bg-surface p-0.5" />
-            <span className="text-[17px] font-semibold lowercase">layaida</span>
+            <span className="text-[17px] font-semibold lowercase">{t.platform.brand}</span>
           </Link>
           <div>
-            <p className="text-[17px] leading-relaxed">{t.auth.testimonial}</p>
-            <p className="mt-4 text-[13px] font-medium text-faint">{t.auth.testimonialAuthor}</p>
+            <p className="text-[17px] leading-relaxed">{t.platform.signInBody}</p>
           </div>
           <p className="text-[13px] text-faint">{t.footer.tagline}</p>
         </div>
@@ -96,7 +101,7 @@ export default function SignInPage() {
         <div className="p-8 md:p-10">
           <Link href="/" className="mb-8 flex items-center gap-2 md:hidden" aria-label="Layaida">
             <Image src="/logo.png" alt="" width={32} height={32} className="rounded-chip" />
-            <span className="text-[17px] font-semibold lowercase text-ink">layaida</span>
+            <span className="text-[17px] font-semibold lowercase text-ink">{t.platform.brand}</span>
           </Link>
 
           <h1 className="text-[22px] font-semibold text-ink">{t.auth.signInTitle}</h1>
@@ -131,7 +136,7 @@ export default function SignInPage() {
               </p>
             )}
 
-            <div className="text-end">
+            {emailLogin && <div className="text-end">
               <button
                 type="button"
                 onClick={handleMagicLink}
@@ -140,7 +145,7 @@ export default function SignInPage() {
               >
                 {magicLoading ? "…" : t.auth.forgotPassword}
               </button>
-            </div>
+            </div>}
 
             {magicSent && (
               <p role="status" className="rounded-input bg-success-soft px-4 py-3 text-[13px] font-medium text-success">

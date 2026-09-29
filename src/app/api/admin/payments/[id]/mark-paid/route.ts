@@ -7,7 +7,7 @@ import {
   findUserById,
   markPaymentPaidAndGrantAccess,
 } from "@/lib/server/db";
-import { sendMail } from "@/lib/server/mailer";
+import { sendMail, devMailLogEnabled } from "@/lib/server/mailer";
 import { clientIp, isRateLimited } from "@/lib/server/rateLimit";
 
 const ACTIVATION_TTL_MS = 24 * 60 * 60 * 1000;
@@ -32,7 +32,14 @@ export async function POST(
   if (!/^\d+$/.test(rawId)) {
     return NextResponse.json({ success: false, error: "invalid_request" }, { status: 400 });
   }
-  const payment = markPaymentPaidAndGrantAccess(Number(rawId), admin.id);
+  let payment;
+  try {
+    payment = markPaymentPaidAndGrantAccess(Number(rawId), admin.id);
+  } catch {
+    // Retired plans or archived mappings must not leave a paid row without
+    // access. The DB transaction rolls back; keep the request reviewable.
+    return NextResponse.json({ success: false, error: "plan_unavailable" }, { status: 409 });
+  }
   if (!payment) {
     return NextResponse.json({ success: false, error: "not_pending" }, { status: 409 });
   }
@@ -41,6 +48,7 @@ export async function POST(
   if (!student) {
     return NextResponse.json({ success: false, error: "not_found" }, { status: 404 });
   }
+  if (devMailLogEnabled()) return NextResponse.json({ success: true, payment, mailSent: false });
   const token = randomBytes(32).toString("hex");
   createEmailToken(student.email, "account_activation", hashToken(token), ACTIVATION_TTL_MS);
   const base = process.env.LAYAIDA_PUBLIC_URL ?? new URL(request.url).origin;

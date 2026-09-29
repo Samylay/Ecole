@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser, hashPassword, publicUser } from "@/lib/server/auth";
 import { createUser, findUserByEmail } from "@/lib/server/db";
 import { clientIp, isRateLimited } from "@/lib/server/rateLimit";
+import { devMailLogEnabled } from "@/lib/server/mailer";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -11,6 +12,7 @@ export async function POST(request: Request) {
   if (admin?.role !== "admin") {
     return NextResponse.json({ success: false, error: "forbidden" }, { status: 403 });
   }
+  if (devMailLogEnabled()) return NextResponse.json({ success: false, error: "email_unavailable" }, { status: 503 });
   if (isRateLimited(`admin-students:${admin.id}:${clientIp(request)}`, 20, 5 * 60 * 1000)) {
     return NextResponse.json({ success: false, error: "rate_limited" }, { status: 429 });
   }

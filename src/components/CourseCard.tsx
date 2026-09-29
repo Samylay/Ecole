@@ -2,17 +2,22 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { BookOpen, Clock, Star } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { useLocale } from "@/lib/locale-context";
 import { formatNumber } from "@/lib/i18n";
-import { Course, subjectColors } from "@/lib/data";
+import { Course, subjectColors, subjectIcons } from "@/lib/data";
+import { useContent } from "@/lib/content-context";
+import { useState } from "react";
 import { Badge } from "./Badge";
 import { ProgressBar } from "./Progress";
 
 export function CourseCard({ course, progress }: { course: Course; progress?: number }) {
   const { locale, t } = useLocale();
+  const { isFreeCourse } = useContent();
+  const [imageFailed, setImageFailed] = useState(false);
 
   const colors = subjectColors[course.subject];
+  const thumbnail = course.thumbnail.startsWith("/") && !course.thumbnail.startsWith("//") && course.thumbnail !== "/logo.png" ? course.thumbnail : null;
 
   return (
     <Link
@@ -22,13 +27,14 @@ export function CourseCard({ course, progress }: { course: Course; progress?: nu
       <div className="flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface transition-[transform,box-shadow] duration-[var(--duration-base)] ease-[var(--ease-out-custom)] group-hover:-translate-y-0.5 group-hover:shadow-lift">
         {/* Subject-tinted background stays visible while the SVG illustration loads/decodes */}
         <div className={`relative flex h-36 items-center justify-center overflow-hidden ${colors.bg}`}>
-          <Image
-            src={`/thumbnails/${course.id}.svg`}
+          {thumbnail && !imageFailed ? <Image
+            src={thumbnail}
             alt=""
             fill
             className="object-cover"
             aria-hidden="true"
-          />
+            onError={() => setImageFailed(true)}
+          /> : <span className={`text-4xl ${colors.text}`} aria-hidden="true">{subjectIcons[course.subject]}</span>}
           <div className="absolute start-3 top-3 flex gap-2">
             <Badge className={`${colors.bg} ${colors.text} border border-surface/60 bg-surface/80 backdrop-blur-sm`}>
               {t.subjects[course.subject]}
@@ -41,17 +47,14 @@ export function CourseCard({ course, progress }: { course: Course; progress?: nu
           <h3 className="line-clamp-2 text-[15px] font-semibold text-ink transition-colors duration-[var(--duration-base)] group-hover:text-primary">
             {course.title[locale]}
           </h3>
-          <p className="mt-1 text-[13px] text-muted">{course.instructor.name}</p>
+          {!isFreeCourse(course.id) && <p className="mt-1 text-[13px] text-muted">{course.instructor.name}</p>}
 
           <div className="mt-3 flex items-center gap-4 text-[13px] text-muted">
             <span className="flex items-center gap-1.5">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
-              {formatNumber(locale, course.totalLessons)} {t.course.lessons}
+              {formatNumber(locale, course.chapters.reduce((total, chapter) => total + chapter.lessons.length, 0))} {t.course.lessons}
             </span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="h-4 w-4" aria-hidden="true" />
-              {formatNumber(locale, course.totalHours)} {t.course.hours}
-            </span>
+
           </div>
 
           <div className="mt-auto pt-3">
@@ -63,15 +66,8 @@ export function CourseCard({ course, progress }: { course: Course; progress?: nu
                 </div>
                 <ProgressBar value={progress} label={t.course.progress} />
               </div>
-            ) : (
-              <div className="flex items-center gap-1.5 text-[13px]">
-                <Star className="h-4 w-4 fill-warning text-warning" aria-hidden="true" />
-                <span className="font-medium text-ink">{formatNumber(locale, course.rating)}</span>
-                <span className="text-faint">
-                  ({formatNumber(locale, course.studentCount)} {t.course.students})
-                </span>
-              </div>
-            )}
+            ) : null
+            }
           </div>
         </div>
       </div>

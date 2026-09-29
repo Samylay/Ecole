@@ -6,18 +6,19 @@ import { useRouter } from "next/navigation";
 import { Search, ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { CourseCard } from "@/components/CourseCard";
+import { WorksheetCard } from "@/components/WorksheetCard";
+import { ButtonLink } from "@/components/Button";
+import { usePrograms } from "@/lib/usePrograms";
 import { useLocale } from "@/lib/locale-context";
 import { useAuth } from "@/lib/auth-context";
 import { formatNumber } from "@/lib/i18n";
 import { subjectColors, subjectIcons, Subject } from "@/lib/data";
-import { useContent } from "@/lib/content-context";
 
 const subjects: Subject[] = ["math", "physics", "biology"];
 
 export default function HomePage() {
   const { t, locale, dir } = useLocale();
-  const { courses } = useContent();
+  const { programs } = usePrograms();
   const { user, isLoading } = useAuth();
   const router = useRouter();
 
@@ -26,7 +27,6 @@ export default function HomePage() {
     if (!isLoading && user) router.replace("/dashboard");
   }, [user, isLoading, router]);
 
-  const popular = [...courses].sort((a, b) => b.studentCount - a.studentCount).slice(0, 4);
 
   return (
     <div className="flex min-h-screen flex-col bg-bg">
@@ -39,8 +39,8 @@ export default function HomePage() {
         {/* Hero — mist band with central search pill */}
         <section className="bg-mist/40">
           <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 md:py-24">
-            <h1 className="text-[30px] font-semibold leading-tight text-ink md:text-4xl">{t.home.hero.title}</h1>
-            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-slate">{t.home.hero.subtitle}</p>
+            <h1 className="text-[30px] font-semibold leading-tight text-ink md:text-4xl">{t.platform.homeTitle}</h1>
+            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-slate">{t.platform.homeBody}</p>
 
             <form
               className="relative mx-auto mt-8 max-w-xl"
@@ -66,7 +66,7 @@ export default function HomePage() {
               <button
                 type="submit"
                 aria-label={t.common.search}
-                className="absolute inset-y-0 end-2 my-auto flex h-10 w-10 items-center justify-center rounded-pill bg-primary text-white shadow-primary transition-colors duration-[var(--duration-base)] hover:bg-primary-hover"
+                className="absolute inset-y-0 end-2 my-auto flex h-11 w-11 items-center justify-center rounded-pill bg-primary text-white shadow-primary transition-transform duration-[var(--duration-base)] active:scale-[0.98] hover:bg-primary-hover"
               >
                 <ArrowRight className={`h-5 w-5 ${dir === "rtl" ? "-scale-x-100" : ""}`} aria-hidden="true" />
               </button>
@@ -77,11 +77,11 @@ export default function HomePage() {
         {/* Subject tiles */}
         <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <h2 className="text-[22px] font-semibold text-ink">{t.home.subjects}</h2>
-          <p className="mt-1 text-[15px] text-muted">{t.home.subjectsSubtitle}</p>
+          <p className="mt-1 text-[15px] text-muted">{t.platform.programsBody}</p>
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {subjects.map((subject) => {
               const colors = subjectColors[subject];
-              const count = courses.filter((c) => c.subject === subject).length;
+              const count = programs.filter((program) => program.subject === subject).length;
               return (
                 <Link
                   key={subject}
@@ -93,7 +93,7 @@ export default function HomePage() {
                   </span>
                   <h3 className={`mt-3 text-[17px] font-semibold ${colors.text}`}>{t.subjects[subject]}</h3>
                   <p className="mt-1 text-[13px] text-muted">
-                    {formatNumber(locale, count)} {t.home.coursesCount}
+                    {formatNumber(locale, count)} {t.admin.plans}
                   </p>
                 </Link>
               );
@@ -101,23 +101,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Popular courses */}
-        <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            <h2 className="text-[22px] font-semibold text-ink">{t.home.popularCourses}</h2>
-            <Link
-              href="/courses"
-              className="rounded-pill px-4 py-2 text-[13px] font-medium text-primary transition-colors duration-[var(--duration-base)] hover:bg-primary-soft"
-            >
-              {t.home.viewAll}
-            </Link>
-          </div>
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {popular.map((course) => (
-              <CourseCard key={course.id} course={course} />
-            ))}
-          </div>
-        </section>
+        <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8"><ButtonLink href="/courses">{t.platform.programs}</ButtonLink></section>
+        <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8" aria-label={t.subjects.math}><WorksheetCard /></section>
+
       </main>
 
       <Footer />

@@ -8,8 +8,6 @@ export function Footer() {
   const { t } = useLocale();
 
   const links = [
-    { href: "#", label: t.footer.about },
-    { href: "#", label: t.footer.contact },
     { href: "/terms", label: t.footer.terms },
     { href: "/privacy", label: t.footer.privacy },
   ];
@@ -21,16 +19,16 @@ export function Footer() {
           <div className="flex items-center gap-3">
             <Image src="/logo.png" alt="" width={32} height={32} className="rounded-chip bg-surface p-0.5" />
             <div>
-              <span className="block text-[17px] font-semibold lowercase">layaida</span>
+              <span className="block text-[17px] font-semibold lowercase">{t.platform.brand}</span>
               <span className="block text-[13px] text-faint">{t.footer.tagline}</span>
             </div>
           </div>
-          <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
+          <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label={t.platform.footerNav}>
             {links.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-[13px] font-medium text-faint transition-colors duration-[var(--duration-base)] hover:text-bg dark:hover:text-ink"
+                className="flex min-h-11 items-center text-[13px] font-medium text-faint transition-transform duration-[var(--duration-base)] active:scale-[0.98] hover:text-bg dark:hover:text-ink"
               >
                 {link.label}
               </Link>

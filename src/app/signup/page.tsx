@@ -81,12 +81,7 @@ export default function SignUpPage() {
       label: t.auth.iAmStudent,
       desc: t.auth.iAmStudentDesc,
     },
-    {
-      value: "parent",
-      icon: <Users className="h-6 w-6" aria-hidden="true" />,
-      label: t.auth.iAmParent,
-      desc: t.auth.iAmParentDesc,
-    },
+
   ];
 
   return (
@@ -94,7 +89,7 @@ export default function SignUpPage() {
       <div className="w-full max-w-md rounded-card bg-surface p-8 shadow-card">
         <Link href="/" className="mb-6 flex items-center gap-2" aria-label="Layaida">
           <Image src="/logo.png" alt="" width={32} height={32} className="rounded-chip" />
-          <span className="text-[17px] font-semibold lowercase text-ink">layaida</span>
+          <span className="text-[17px] font-semibold lowercase text-ink">{t.platform.brand}</span>
         </Link>
 
         <h1 className="text-[22px] font-semibold text-ink">{t.auth.signUpTitle}</h1>
@@ -102,7 +97,7 @@ export default function SignUpPage() {
         {/* Role cards, toggle like radios */}
         <fieldset className="mt-5">
           <legend className="mb-2 text-[13px] font-medium text-slate">{t.auth.whoAreYou}</legend>
-          <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label={t.auth.whoAreYou}>
+          <div className="grid gap-3" role="radiogroup" aria-label={t.auth.whoAreYou}>
             {roles.map((r) => {
               const active = role === r.value;
               return (

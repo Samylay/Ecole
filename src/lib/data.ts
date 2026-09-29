@@ -1,3 +1,9 @@
+import { getTranslations } from "./i18n";
+
+function worksheetDescription() {
+  return { fr: getTranslations("fr").resources.worksheetDescription, en: getTranslations("en").resources.worksheetDescription, ar: getTranslations("ar").resources.worksheetDescription };
+}
+
 export type Subject = "math" | "physics" | "biology";
 
 export type Level = "middle" | "high";
@@ -73,7 +79,7 @@ export const courses: Course[] = [
       en: "Master the fundamentals of algebra: equations, expressions, and functions.",
       ar: "أتقن أساسيات الجبر: المعادلات والتعابير والدوال.",
     },
-    thumbnail: "/thumbnails/math-algebra.svg",
+    thumbnail: "/thumbnails/math-algebra-101.svg",
     instructor: {
       name: "Pr. Karim Benali",
       avatar: "/avatars/karim.svg",
@@ -96,19 +102,19 @@ export const courses: Course[] = [
             id: "l1",
             title: { fr: "Qu'est-ce que l'algèbre ?", en: "What is Algebra?", ar: "ما هو الجبر؟" },
             duration: "12:30",
-            videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ", // ILLUSTRATIVE placeholder (Big Buck Bunny, CC-BY) pending real Algèbre video production — see ROADMAP P3-T2
+            videoUrl: "",
             description: {
               fr: "Découvrez les concepts fondamentaux de l'algèbre.",
               en: "Discover the fundamental concepts of algebra.",
               ar: "اكتشف المفاهيم الأساسية للجبر.",
             },
-            documents: [{ name: "intro-algebre.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l2",
             title: { fr: "Variables et constantes", en: "Variables and Constants", ar: "المتغيرات والثوابت" },
             duration: "15:45",
-            videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ", // ILLUSTRATIVE placeholder (Big Buck Bunny, CC-BY) pending real Algèbre video production — see ROADMAP P3-T2
+            videoUrl: "",
             description: {
               fr: "Apprenez à différencier les variables des constantes.",
               en: "Learn to differentiate variables from constants.",
@@ -119,7 +125,7 @@ export const courses: Course[] = [
             id: "l3",
             title: { fr: "Expressions algébriques", en: "Algebraic Expressions", ar: "التعابير الجبرية" },
             duration: "18:20",
-            videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ", // ILLUSTRATIVE placeholder (Big Buck Bunny, CC-BY) pending real Algèbre video production — see ROADMAP P3-T2
+            videoUrl: "",
             description: {
               fr: "Maîtrisez la construction et la simplification d'expressions algébriques.",
               en: "Master building and simplifying algebraic expressions.",
@@ -136,19 +142,19 @@ export const courses: Course[] = [
             id: "l4",
             title: { fr: "Résoudre une équation simple", en: "Solving a Simple Equation", ar: "حل معادلة بسيطة" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ", // ILLUSTRATIVE placeholder (Big Buck Bunny, CC-BY) pending real Algèbre video production — see ROADMAP P3-T2
+            videoUrl: "",
             description: {
               fr: "Techniques pour résoudre des équations du premier degré.",
               en: "Techniques for solving first-degree equations.",
               ar: "تقنيات لحل معادلات الدرجة الأولى.",
             },
-            documents: [{ name: "equations-exercices.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l5",
             title: { fr: "Équations avec fractions", en: "Equations with Fractions", ar: "معادلات بالكسور" },
             duration: "22:15",
-            videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ", // ILLUSTRATIVE placeholder (Big Buck Bunny, CC-BY) pending real Algèbre video production — see ROADMAP P3-T2
+            videoUrl: "",
             description: {
               fr: "Apprenez à résoudre des équations contenant des fractions.",
               en: "Learn to solve equations containing fractions.",
@@ -165,7 +171,7 @@ export const courses: Course[] = [
             id: "l6",
             title: { fr: "Introduction aux systèmes", en: "Introduction to Systems", ar: "مقدمة في الأنظمة" },
             duration: "18:00",
-            videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ", // ILLUSTRATIVE placeholder (Big Buck Bunny, CC-BY) pending real Algèbre video production — see ROADMAP P3-T2
+            videoUrl: "",
             description: {
               fr: "Comprendre ce qu'est un système d'équations à deux inconnues.",
               en: "Understanding a system of two equations with two unknowns.",
@@ -176,19 +182,19 @@ export const courses: Course[] = [
             id: "l7",
             title: { fr: "Méthode par substitution", en: "Substitution Method", ar: "طريقة التعويض" },
             duration: "20:30",
-            videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ", // ILLUSTRATIVE placeholder (Big Buck Bunny, CC-BY) pending real Algèbre video production — see ROADMAP P3-T2
+            videoUrl: "",
             description: {
               fr: "Résoudre un système par substitution d'une variable.",
               en: "Solve a system by substituting one variable.",
               ar: "حل النظام بتعويض متغير.",
             },
-            documents: [{ name: "systemes-methode.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l8",
             title: { fr: "Méthode par élimination", en: "Elimination Method", ar: "طريقة الحذف" },
             duration: "22:00",
-            videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ", // ILLUSTRATIVE placeholder (Big Buck Bunny, CC-BY) pending real Algèbre video production — see ROADMAP P3-T2
+            videoUrl: "",
             description: {
               fr: "Résoudre un système en éliminant une variable par combinaison.",
               en: "Solve a system by eliminating a variable through combination.",
@@ -205,7 +211,7 @@ export const courses: Course[] = [
             id: "l9",
             title: { fr: "Introduction aux inégalités", en: "Introduction to Inequalities", ar: "مقدمة في المتراجحات" },
             duration: "15:00",
-            videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ", // ILLUSTRATIVE placeholder (Big Buck Bunny, CC-BY) pending real Algèbre video production — see ROADMAP P3-T2
+            videoUrl: "",
             description: {
               fr: "Les symboles < > ≤ ≥ et leur sens mathématique.",
               en: "The symbols < > ≤ ≥ and their mathematical meaning.",
@@ -216,13 +222,13 @@ export const courses: Course[] = [
             id: "l10",
             title: { fr: "Résoudre des inégalités", en: "Solving Inequalities", ar: "حل المتراجحات" },
             duration: "19:00",
-            videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ", // ILLUSTRATIVE placeholder (Big Buck Bunny, CC-BY) pending real Algèbre video production — see ROADMAP P3-T2
+            videoUrl: "",
             description: {
               fr: "Techniques pour résoudre et représenter des inégalités.",
               en: "Techniques to solve and represent inequalities.",
               ar: "تقنيات لحل المتراجحات وتمثيلها.",
             },
-            documents: [{ name: "inegalites-exercices.pdf", url: "/documents/placeholder.pdf" }],
+
           },
         ],
       },
@@ -238,33 +244,19 @@ export const courses: Course[] = [
               ar: "فيشة تمارين — الدوال الأسية",
             },
             duration: "25:00",
-            videoUrl: "https://www.youtube.com/embed/aqz-KE-bpKQ", // ILLUSTRATIVE placeholder (Big Buck Bunny, CC-BY) pending real Algèbre video production — see ROADMAP P3-T2
-            description: {
-              fr: "Niveau lycée (Terminale) : simplification d'expressions, parité, équations et inéquations, limites, dérivées et équations différentielles avec la fonction exponentielle. 13 exercices d'application, fiche fournie par Pr. Boutekka et Lotfi B Maths.",
-              en: "High-school (final year) level: simplifying expressions, parity, equations and inequalities, limits, derivatives, and differential equations with the exponential function. 13 practice exercises, worksheet provided by Pr. Boutekka and Lotfi B Maths.",
-              ar: "مستوى ثانوي (السنة الثالثة): تبسيط التعابير، الزوجية والفردية، المعادلات والمتراجحات، النهايات، المشتقات والمعادلات التفاضلية للدالة الأسية. 13 تمرين تطبيقي، فيشة من إعداد الأستاذ بوتكة والأستاذ لطفي.",
-            },
+            videoUrl: "",
+            description: worksheetDescription(),
             documents: [
               {
-                name: "Exercices — Fonctions exponentielles (Boutekka & Lotfi)",
+                name: "fonctions-exponentielles-exercices.pdf",
                 url: "/documents/fonctions-exponentielles-exercices.pdf",
               },
             ],
-            exercises: [
-              { id: "ex1", label: { fr: "Simplifier des expressions avec exponentielles", en: "Simplify expressions with exponentials", ar: "تبسيط عبارات أسية" } },
-              { id: "ex2", label: { fr: "Démontrer des identités avec eˣ", en: "Prove identities with eˣ", ar: "برهنة متطابقات بدالة eˣ" } },
-              { id: "ex3", label: { fr: "Étudier la parité de f(x) = (eˣ-1)/(eˣ+1)", en: "Study the parity of f(x) = (eˣ-1)/(eˣ+1)", ar: "دراسة زوجية الدالة f(x) = (eˣ-1)/(eˣ+1)" } },
-              { id: "ex4", label: { fr: "Étudier f(x) = (3eˣ-1)/(eˣ+1)", en: "Study f(x) = (3eˣ-1)/(eˣ+1)", ar: "دراسة الدالة f(x) = (3eˣ-1)/(eˣ+1)" } },
-              { id: "ex5", label: { fr: "Résoudre des équations exponentielles", en: "Solve exponential equations", ar: "حل معادلات أسية" } },
-              { id: "ex6", label: { fr: "Résoudre des inéquations exponentielles", en: "Solve exponential inequalities", ar: "حل متراجحات أسية" } },
-              { id: "ex7", label: { fr: "Résoudre des systèmes d'équations exponentielles", en: "Solve systems of exponential equations", ar: "حل جمل معادلات أسية" } },
-              { id: "ex8", label: { fr: "Calculer des limites en +∞ et -∞", en: "Compute limits at +∞ and -∞", ar: "حساب نهايات عند +∞ و-∞" } },
-              { id: "ex9", label: { fr: "Calculer des limites remarquables", en: "Compute standard/remarkable limits", ar: "حساب نهايات مميزة" } },
-              { id: "ex10", label: { fr: "Calculer des dérivées de fonctions exponentielles", en: "Compute derivatives of exponential functions", ar: "حساب مشتقات دوال أسية" } },
-              { id: "ex11", label: { fr: "Résoudre des équations différentielles y' = ay + b", en: "Solve differential equations y' = ay + b", ar: "حل معادلات تفاضلية y' = ay + b" } },
-              { id: "ex12", label: { fr: "Étudier une fonction et tracer sa courbe", en: "Study a function and sketch its curve", ar: "دراسة دالة ورسم منحناها" } },
-              { id: "ex13", label: { fr: "Lecture graphique : f(x) = (ax+b)eˣ et sa tangente", en: "Graphical reading: f(x) = (ax+b)eˣ and its tangent", ar: "قراءة بيانية: f(x) = (ax+b)eˣ ومماسها" } },
-            ],
+            exercises: (["ex1","ex2","ex3","ex4","ex5","ex6","ex7","ex8","ex9","ex10","ex11","ex12","ex13"] as const).map((id) => ({ id, label: {
+              fr: getTranslations("fr").resources.worksheetExercises[id],
+              en: getTranslations("en").resources.worksheetExercises[id],
+              ar: getTranslations("ar").resources.worksheetExercises[id],
+            } })),
           },
         ],
       },
@@ -280,7 +272,7 @@ export const courses: Course[] = [
       en: "Explore Euclidean geometry: triangles, circles, Pythagorean and Thales' theorems.",
       ar: "استكشف الهندسة الإقليدية: المثلثات، الدوائر، نظرية فيثاغورس وطاليس.",
     },
-    thumbnail: "/thumbnails/math-geometry.svg",
+    thumbnail: "/thumbnails/math-geometry-201.svg",
     instructor: {
       name: "Pr. Karim Benali",
       avatar: "/avatars/karim.svg",
@@ -303,7 +295,7 @@ export const courses: Course[] = [
             id: "l1",
             title: { fr: "Types de triangles", en: "Types of Triangles", ar: "أنواع المثلثات" },
             duration: "14:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Classification des triangles par côtés et par angles.",
               en: "Classifying triangles by sides and angles.",
@@ -314,13 +306,13 @@ export const courses: Course[] = [
             id: "l2",
             title: { fr: "Théorème de Pythagore", en: "Pythagorean Theorem", ar: "نظرية فيثاغورس" },
             duration: "25:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Comprendre et appliquer le théorème de Pythagore.",
               en: "Understanding and applying the Pythagorean theorem.",
               ar: "فهم وتطبيق نظرية فيثاغورس.",
             },
-            documents: [{ name: "pythagore-resume.pdf", url: "/documents/placeholder.pdf" }],
+
           },
         ],
       },
@@ -332,7 +324,7 @@ export const courses: Course[] = [
             id: "l3",
             title: { fr: "Le cercle et ses éléments", en: "The Circle and Its Elements", ar: "الدائرة وعناصرها" },
             duration: "16:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Rayon, diamètre, corde, arc : les composants fondamentaux.",
               en: "Radius, diameter, chord, arc: the fundamental components.",
@@ -343,19 +335,19 @@ export const courses: Course[] = [
             id: "l4",
             title: { fr: "Aire et périmètre", en: "Area and Perimeter", ar: "المساحة والمحيط" },
             duration: "18:30",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Calculer l'aire et le périmètre d'un cercle avec π.",
               en: "Calculate the area and perimeter of a circle using π.",
               ar: "حساب مساحة ومحيط الدائرة باستخدام π.",
             },
-            documents: [{ name: "cercle-formules.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l5",
             title: { fr: "Théorème de Thalès", en: "Thales' Theorem", ar: "نظرية طاليس" },
             duration: "22:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Appliquer le théorème de Thalès pour calculer des longueurs.",
               en: "Apply Thales' theorem to calculate lengths.",
@@ -372,7 +364,7 @@ export const courses: Course[] = [
             id: "l6",
             title: { fr: "Constructions géométriques", en: "Geometric Constructions", ar: "الإنشاءات الهندسية" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Utiliser la règle et le compas pour des constructions précises.",
               en: "Use ruler and compass for precise constructions.",
@@ -383,13 +375,13 @@ export const courses: Course[] = [
             id: "l7",
             title: { fr: "Problèmes de géométrie", en: "Geometry Problems", ar: "مسائل هندسية" },
             duration: "25:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Résoudre des problèmes complexes combinant plusieurs théorèmes.",
               en: "Solve complex problems combining multiple theorems.",
               ar: "حل مسائل معقدة تجمع عدة نظريات.",
             },
-            documents: [{ name: "geometrie-problemes.pdf", url: "/documents/placeholder.pdf" }],
+
           },
         ],
       },
@@ -405,7 +397,7 @@ export const courses: Course[] = [
       en: "Learn to collect, organize, and interpret data. Introduction to probability.",
       ar: "تعلم جمع البيانات وتنظيمها وتفسيرها. مقدمة في الاحتمالات.",
     },
-    thumbnail: "/thumbnails/math-statistics.svg",
+    thumbnail: "/thumbnails/math-statistics-102.svg",
     instructor: {
       name: "Pr. Karim Benali",
       avatar: "/avatars/karim.svg",
@@ -428,7 +420,7 @@ export const courses: Course[] = [
             id: "l1",
             title: { fr: "Introduction aux statistiques", en: "Introduction to Statistics", ar: "مقدمة في الإحصاء" },
             duration: "12:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Qu'est-ce que la statistique et pourquoi est-elle utile ?",
               en: "What is statistics and why is it useful?",
@@ -439,19 +431,19 @@ export const courses: Course[] = [
             id: "l2",
             title: { fr: "Tableaux et graphiques", en: "Tables and Graphs", ar: "الجداول والرسوم البيانية" },
             duration: "15:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Représenter des données sous forme de tableaux, histogrammes et diagrammes.",
               en: "Represent data as tables, histograms, and diagrams.",
               ar: "تمثيل البيانات على شكل جداول ومدرجات تكرارية ومخططات.",
             },
-            documents: [{ name: "graphiques-exercices.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l3",
             title: { fr: "Fréquences et pourcentages", en: "Frequencies and Percentages", ar: "التكرارات والنسب المئوية" },
             duration: "18:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Calculer les fréquences relatives et les pourcentages d'une série.",
               en: "Calculate relative frequencies and percentages of a dataset.",
@@ -468,19 +460,19 @@ export const courses: Course[] = [
             id: "l4",
             title: { fr: "Moyenne et médiane", en: "Mean and Median", ar: "المتوسط والوسيط" },
             duration: "16:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Calculer et interpréter la moyenne arithmétique et la médiane.",
               en: "Calculate and interpret the arithmetic mean and median.",
               ar: "حساب وتفسير المتوسط الحسابي والوسيط.",
             },
-            documents: [{ name: "mesures-cours.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l5",
             title: { fr: "Mode et étendue", en: "Mode and Range", ar: "المنوال والمدى" },
             duration: "14:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Identifier le mode et calculer l'étendue d'une série statistique.",
               en: "Identify the mode and calculate the range of a dataset.",
@@ -491,13 +483,13 @@ export const courses: Course[] = [
             id: "l6",
             title: { fr: "Introduction aux probabilités", en: "Introduction to Probability", ar: "مقدمة في الاحتمالات" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Comprendre la notion de probabilité avec des expériences aléatoires simples.",
               en: "Understand probability through simple random experiments.",
               ar: "فهم مفهوم الاحتمال من خلال تجارب عشوائية بسيطة.",
             },
-            documents: [{ name: "probabilites-intro.pdf", url: "/documents/placeholder.pdf" }],
+
           },
         ],
       },
@@ -513,7 +505,7 @@ export const courses: Course[] = [
       en: "Master the trigonometric circle, sine, cosine, and tangent functions and their applications.",
       ar: "أتقن الدائرة المثلثية ودوال الجيب وجيب التمام والظل وتطبيقاتها.",
     },
-    thumbnail: "/thumbnails/math-trigonometry.svg",
+    thumbnail: "/thumbnails/math-trigonometry-301.svg",
     instructor: {
       name: "Pr. Karim Benali",
       avatar: "/avatars/karim.svg",
@@ -536,7 +528,7 @@ export const courses: Course[] = [
             id: "l1",
             title: { fr: "Angles et radians", en: "Angles and Radians", ar: "الزوايا والراديان" },
             duration: "15:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Convertir entre degrés et radians, comprendre la mesure des angles.",
               en: "Convert between degrees and radians, understand angle measurement.",
@@ -547,19 +539,19 @@ export const courses: Course[] = [
             id: "l2",
             title: { fr: "Le cercle unité", en: "The Unit Circle", ar: "دائرة الوحدة" },
             duration: "18:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Placer des angles sur le cercle unité et lire les coordonnées.",
               en: "Place angles on the unit circle and read coordinates.",
               ar: "وضع الزوايا على دائرة الوحدة وقراءة الإحداثيات.",
             },
-            documents: [{ name: "cercle-trigo.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l3",
             title: { fr: "Cosinus et sinus d'un angle", en: "Cosine and Sine of an Angle", ar: "جيب التمام والجيب لزاوية" },
             duration: "22:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Définir cos(x) et sin(x) à partir du cercle trigonométrique.",
               en: "Define cos(x) and sin(x) from the trigonometric circle.",
@@ -576,7 +568,7 @@ export const courses: Course[] = [
             id: "l4",
             title: { fr: "Fonction cosinus", en: "Cosine Function", ar: "دالة جيب التمام" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Étude de la fonction cosinus : représentation, période et propriétés.",
               en: "Study of the cosine function: representation, period, and properties.",
@@ -587,19 +579,19 @@ export const courses: Course[] = [
             id: "l5",
             title: { fr: "Fonction sinus", en: "Sine Function", ar: "دالة الجيب" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Étude de la fonction sinus : représentation, période et symétries.",
               en: "Study of the sine function: representation, period, and symmetries.",
               ar: "دراسة دالة الجيب: التمثيل والدورة والتناظرات.",
             },
-            documents: [{ name: "fonctions-trigo.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l6",
             title: { fr: "Fonction tangente", en: "Tangent Function", ar: "دالة الظل" },
             duration: "18:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Définition et représentation de la fonction tangente.",
               en: "Definition and representation of the tangent function.",
@@ -616,19 +608,19 @@ export const courses: Course[] = [
             id: "l7",
             title: { fr: "Équations trigonométriques", en: "Trigonometric Equations", ar: "المعادلات المثلثية" },
             duration: "25:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Résoudre des équations de la forme sin(x) = a et cos(x) = a.",
               en: "Solve equations of the form sin(x) = a and cos(x) = a.",
               ar: "حل معادلات من الشكل sin(x) = a و cos(x) = a.",
             },
-            documents: [{ name: "equations-trigo-exercices.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l8",
             title: { fr: "Problèmes de géométrie", en: "Geometry Problems", ar: "مسائل هندسية" },
             duration: "22:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Utiliser la trigonométrie pour résoudre des problèmes de géométrie plane.",
               en: "Use trigonometry to solve plane geometry problems.",
@@ -649,7 +641,7 @@ export const courses: Course[] = [
       en: "Understand the laws of motion, gravity, and fundamental forces. From Newton to kinematics.",
       ar: "فهم قوانين الحركة والجاذبية والقوى الأساسية. من نيوتن إلى الكينماتيكا.",
     },
-    thumbnail: "/thumbnails/physics-mechanics.svg",
+    thumbnail: "/thumbnails/physics-mechanics-101.svg",
     instructor: {
       name: "Dr. Amina Tazi",
       avatar: "/avatars/amina.svg",
@@ -672,19 +664,19 @@ export const courses: Course[] = [
             id: "l1",
             title: { fr: "Position, vitesse et accélération", en: "Position, Velocity, and Acceleration", ar: "الموقع والسرعة والتسارع" },
             duration: "18:30",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Les grandeurs fondamentales du mouvement.",
               en: "The fundamental quantities of motion.",
               ar: "الكميات الأساسية للحركة.",
             },
-            documents: [{ name: "cinematique-formules.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l2",
             title: { fr: "Mouvement rectiligne uniforme", en: "Uniform Linear Motion", ar: "الحركة المستقيمة المنتظمة" },
             duration: "16:45",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Étudier le mouvement à vitesse constante.",
               en: "Study motion at constant velocity.",
@@ -701,7 +693,7 @@ export const courses: Course[] = [
             id: "l3",
             title: { fr: "Première loi de Newton", en: "Newton's First Law", ar: "قانون نيوتن الأول" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Le principe d'inertie expliqué simplement.",
               en: "The principle of inertia explained simply.",
@@ -712,13 +704,13 @@ export const courses: Course[] = [
             id: "l4",
             title: { fr: "F = ma : La deuxième loi", en: "F = ma: The Second Law", ar: "F = ma: القانون الثاني" },
             duration: "22:30",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Comprendre la relation entre force, masse et accélération.",
               en: "Understanding the relationship between force, mass, and acceleration.",
               ar: "فهم العلاقة بين القوة والكتلة والتسارع.",
             },
-            documents: [{ name: "newton-exercices.pdf", url: "/documents/placeholder.pdf" }],
+
           },
         ],
       },
@@ -730,19 +722,19 @@ export const courses: Course[] = [
             id: "l5",
             title: { fr: "Travail d'une force", en: "Work of a Force", ar: "شغل قوة" },
             duration: "18:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Calculer le travail effectué par une force sur un déplacement.",
               en: "Calculate the work done by a force over a displacement.",
               ar: "حساب الشغل الذي تنجزه قوة على إزاحة.",
             },
-            documents: [{ name: "travail-energie.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l6",
             title: { fr: "Énergie cinétique", en: "Kinetic Energy", ar: "الطاقة الحركية" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Définition et calcul de l'énergie cinétique d'un objet en mouvement.",
               en: "Definition and calculation of the kinetic energy of a moving object.",
@@ -753,7 +745,7 @@ export const courses: Course[] = [
             id: "l7",
             title: { fr: "Énergie potentielle", en: "Potential Energy", ar: "الطاقة الكامنة" },
             duration: "22:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "L'énergie potentielle gravitationnelle et la conservation de l'énergie.",
               en: "Gravitational potential energy and conservation of energy.",
@@ -774,7 +766,7 @@ export const courses: Course[] = [
       en: "Discover the basics of electricity: voltage, current, resistance, and Ohm's law.",
       ar: "اكتشف أساسيات الكهرباء: الجهد، التيار، المقاومة وقانون أوم.",
     },
-    thumbnail: "/thumbnails/physics-electricity.svg",
+    thumbnail: "/thumbnails/physics-electricity-101.svg",
     instructor: {
       name: "Dr. Amina Tazi",
       avatar: "/avatars/amina.svg",
@@ -797,7 +789,7 @@ export const courses: Course[] = [
             id: "l1",
             title: { fr: "Qu'est-ce que le courant électrique ?", en: "What is Electric Current?", ar: "ما هو التيار الكهربائي؟" },
             duration: "13:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Introduction au courant électrique et aux circuits.",
               en: "Introduction to electric current and circuits.",
@@ -808,13 +800,13 @@ export const courses: Course[] = [
             id: "l2",
             title: { fr: "La loi d'Ohm", en: "Ohm's Law", ar: "قانون أوم" },
             duration: "17:30",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Comprendre la relation U = R × I.",
               en: "Understanding the relationship V = R × I.",
               ar: "فهم العلاقة U = R × I.",
             },
-            documents: [{ name: "loi-ohm-resume.pdf", url: "/documents/placeholder.pdf" }],
+
           },
         ],
       },
@@ -826,7 +818,7 @@ export const courses: Course[] = [
             id: "l3",
             title: { fr: "Circuits en série", en: "Series Circuits", ar: "دوائر التوالي" },
             duration: "17:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Analyser un circuit en série : courant, tension et résistances.",
               en: "Analyze a series circuit: current, voltage, and resistors.",
@@ -837,19 +829,19 @@ export const courses: Course[] = [
             id: "l4",
             title: { fr: "Circuits en parallèle", en: "Parallel Circuits", ar: "دوائر التوازي" },
             duration: "19:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Analyser un circuit en parallèle et calculer les résistances équivalentes.",
               en: "Analyze a parallel circuit and calculate equivalent resistances.",
               ar: "تحليل دائرة التوازي وحساب المقاومات المكافئة.",
             },
-            documents: [{ name: "circuits-exercices.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l5",
             title: { fr: "Puissance électrique", en: "Electrical Power", ar: "القدرة الكهربائية" },
             duration: "21:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Calculer la puissance consommée par un appareil électrique.",
               en: "Calculate the power consumed by an electrical device.",
@@ -870,7 +862,7 @@ export const courses: Course[] = [
       en: "Explore the nature of light, reflection, refraction, and lenses.",
       ar: "استكشف طبيعة الضوء والانعكاس والانكسار والعدسات.",
     },
-    thumbnail: "/thumbnails/physics-optics.svg",
+    thumbnail: "/thumbnails/physics-optics-102.svg",
     instructor: {
       name: "Dr. Amina Tazi",
       avatar: "/avatars/amina.svg",
@@ -893,7 +885,7 @@ export const courses: Course[] = [
             id: "l1",
             title: { fr: "Nature de la lumière", en: "Nature of Light", ar: "طبيعة الضوء" },
             duration: "14:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "La lumière : onde ou particule ? Vitesse et spectre lumineux.",
               en: "Light: wave or particle? Speed and light spectrum.",
@@ -904,19 +896,19 @@ export const courses: Course[] = [
             id: "l2",
             title: { fr: "Propagation rectiligne", en: "Rectilinear Propagation", ar: "الانتشار المستقيم" },
             duration: "16:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "La lumière se propage en ligne droite : ombres et pénombres.",
               en: "Light travels in straight lines: shadows and penumbras.",
               ar: "ينتشر الضوء في خط مستقيم: الظل والظل الجزئي.",
             },
-            documents: [{ name: "propagation-lumiere.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l3",
             title: { fr: "Sources lumineuses", en: "Light Sources", ar: "المصادر الضوئية" },
             duration: "13:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Sources primaires et secondaires, lumière cohérente et incohérente.",
               en: "Primary and secondary sources, coherent and incoherent light.",
@@ -933,19 +925,19 @@ export const courses: Course[] = [
             id: "l4",
             title: { fr: "Lois de la réflexion", en: "Laws of Reflection", ar: "قوانين الانعكاس" },
             duration: "18:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Angle d'incidence égal à l'angle de réflexion. Miroirs plans.",
               en: "Angle of incidence equals angle of reflection. Plane mirrors.",
               ar: "زاوية السقوط تساوي زاوية الانعكاس. المرايا المستوية.",
             },
-            documents: [{ name: "reflexion-lois.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l5",
             title: { fr: "Réfraction de la lumière", en: "Refraction of Light", ar: "انكسار الضوء" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "La loi de Snell-Descartes et l'indice de réfraction.",
               en: "Snell-Descartes law and the refractive index.",
@@ -956,7 +948,7 @@ export const courses: Course[] = [
             id: "l6",
             title: { fr: "Lentilles et prismes", en: "Lenses and Prisms", ar: "العدسات والمنشورات" },
             duration: "22:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Lentilles convergentes et divergentes, décomposition de la lumière blanche.",
               en: "Converging and diverging lenses, decomposition of white light.",
@@ -977,7 +969,7 @@ export const courses: Course[] = [
       en: "Discover cell structure, organelles, and vital cell functions.",
       ar: "اكتشف بنية الخلية والعضيات والوظائف الحيوية للخلية.",
     },
-    thumbnail: "/thumbnails/biology-cells.svg",
+    thumbnail: "/thumbnails/biology-cells-101.svg",
     instructor: {
       name: "Pr. Fatima Zahra",
       avatar: "/avatars/fatima.svg",
@@ -1000,19 +992,19 @@ export const courses: Course[] = [
             id: "l1",
             title: { fr: "Cellule animale vs végétale", en: "Animal vs Plant Cell", ar: "الخلية الحيوانية مقابل النباتية" },
             duration: "16:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Comparer les deux types de cellules eucaryotes.",
               en: "Compare the two types of eukaryotic cells.",
               ar: "مقارنة نوعي الخلايا حقيقية النواة.",
             },
-            documents: [{ name: "cellules-schema.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l2",
             title: { fr: "Le noyau et l'ADN", en: "The Nucleus and DNA", ar: "النواة والحمض النووي" },
             duration: "19:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Le rôle du noyau et de l'information génétique.",
               en: "The role of the nucleus and genetic information.",
@@ -1029,19 +1021,19 @@ export const courses: Course[] = [
             id: "l3",
             title: { fr: "La mitose", en: "Mitosis", ar: "الانقسام المتساوي" },
             duration: "18:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Les quatre phases de la mitose et leur rôle dans la croissance.",
               en: "The four phases of mitosis and their role in growth.",
               ar: "المراحل الأربع للانقسام المتساوي ودوره في النمو.",
             },
-            documents: [{ name: "mitose-schema.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l4",
             title: { fr: "La méiose", en: "Meiosis", ar: "الانقسام المنصف" },
             duration: "22:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "La méiose et la formation des gamètes.",
               en: "Meiosis and the formation of gametes.",
@@ -1052,7 +1044,7 @@ export const courses: Course[] = [
             id: "l5",
             title: { fr: "Cycle cellulaire", en: "Cell Cycle", ar: "دورة الخلية" },
             duration: "16:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Les phases du cycle cellulaire : interphase, mitose et cytocinèse.",
               en: "Phases of the cell cycle: interphase, mitosis, and cytokinesis.",
@@ -1073,7 +1065,7 @@ export const courses: Course[] = [
       en: "Study ecosystems, biodiversity, and human impact on the environment.",
       ar: "ادرس الأنظمة البيئية والتنوع البيولوجي وتأثير الإنسان على البيئة.",
     },
-    thumbnail: "/thumbnails/biology-ecology.svg",
+    thumbnail: "/thumbnails/biology-ecology-201.svg",
     instructor: {
       name: "Pr. Fatima Zahra",
       avatar: "/avatars/fatima.svg",
@@ -1096,7 +1088,7 @@ export const courses: Course[] = [
             id: "l1",
             title: { fr: "Qu'est-ce qu'un écosystème ?", en: "What is an Ecosystem?", ar: "ما هو النظام البيئي؟" },
             duration: "15:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Définition et composants d'un écosystème.",
               en: "Definition and components of an ecosystem.",
@@ -1107,13 +1099,13 @@ export const courses: Course[] = [
             id: "l2",
             title: { fr: "Chaînes alimentaires", en: "Food Chains", ar: "سلاسل غذائية" },
             duration: "18:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Comprendre les relations trophiques dans un écosystème.",
               en: "Understanding trophic relationships in an ecosystem.",
               ar: "فهم العلاقات الغذائية في النظام البيئي.",
             },
-            documents: [{ name: "chaines-alimentaires.pdf", url: "/documents/placeholder.pdf" }],
+
           },
         ],
       },
@@ -1125,7 +1117,7 @@ export const courses: Course[] = [
             id: "l3",
             title: { fr: "Pollution et impact humain", en: "Pollution and Human Impact", ar: "التلوث والأثر البشري" },
             duration: "17:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Les différents types de pollution et leurs effets sur les écosystèmes.",
               en: "The different types of pollution and their effects on ecosystems.",
@@ -1136,19 +1128,19 @@ export const courses: Course[] = [
             id: "l4",
             title: { fr: "Biodiversité menacée", en: "Threatened Biodiversity", ar: "التنوع البيولوجي المهدد" },
             duration: "19:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Les espèces en danger et les causes de l'extinction.",
               en: "Endangered species and the causes of extinction.",
               ar: "الأنواع المهددة وأسباب الانقراض.",
             },
-            documents: [{ name: "biodiversite-rapport.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l5",
             title: { fr: "Développement durable", en: "Sustainable Development", ar: "التنمية المستدامة" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Les principes du développement durable et les actions de conservation.",
               en: "Principles of sustainable development and conservation actions.",
@@ -1169,7 +1161,7 @@ export const courses: Course[] = [
       en: "Explore the major systems of the human body: digestion, circulation, respiration, and immunity.",
       ar: "استكشف الأجهزة الكبرى لجسم الإنسان: الهضم والدورة الدموية والتنفس والمناعة.",
     },
-    thumbnail: "/thumbnails/biology-human.svg",
+    thumbnail: "/thumbnails/biology-human-body-102.svg",
     instructor: {
       name: "Pr. Fatima Zahra",
       avatar: "/avatars/fatima.svg",
@@ -1192,19 +1184,19 @@ export const courses: Course[] = [
             id: "l1",
             title: { fr: "Le système digestif", en: "The Digestive System", ar: "الجهاز الهضمي" },
             duration: "15:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "De la bouche à l'intestin : comment le corps transforme les aliments.",
               en: "From mouth to intestine: how the body transforms food.",
               ar: "من الفم إلى الأمعاء: كيف يحول الجسم الغذاء.",
             },
-            documents: [{ name: "systeme-digestif.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l2",
             title: { fr: "Le système nerveux", en: "The Nervous System", ar: "الجهاز العصبي" },
             duration: "18:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Le cerveau, la moelle épinière et les neurones.",
               en: "The brain, spinal cord, and neurons.",
@@ -1215,7 +1207,7 @@ export const courses: Course[] = [
             id: "l3",
             title: { fr: "Le système musculo-squelettique", en: "The Musculoskeletal System", ar: "الجهاز العضلي الهيكلي" },
             duration: "16:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Les os, les muscles et les articulations : comment le corps bouge.",
               en: "Bones, muscles, and joints: how the body moves.",
@@ -1232,19 +1224,19 @@ export const courses: Course[] = [
             id: "l4",
             title: { fr: "Le cœur et la circulation", en: "The Heart and Circulation", ar: "القلب والدورة الدموية" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Comment le cœur pompe le sang à travers le corps.",
               en: "How the heart pumps blood through the body.",
               ar: "كيف يضخ القلب الدم في جميع أنحاء الجسم.",
             },
-            documents: [{ name: "coeur-circulation.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l5",
             title: { fr: "Le système respiratoire", en: "The Respiratory System", ar: "الجهاز التنفسي" },
             duration: "18:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Les poumons et les échanges gazeux.",
               en: "The lungs and gas exchange.",
@@ -1255,7 +1247,7 @@ export const courses: Course[] = [
             id: "l6",
             title: { fr: "Le système immunitaire", en: "The Immune System", ar: "الجهاز المناعي" },
             duration: "22:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Comment le corps se défend contre les maladies.",
               en: "How the body defends against diseases.",
@@ -1276,7 +1268,7 @@ export const courses: Course[] = [
       en: "Explore Mendel's laws, DNA structure, and the mechanisms of heredity.",
       ar: "استكشف قوانين مندل وبنية الحمض النووي وآليات الوراثة.",
     },
-    thumbnail: "/thumbnails/biology-genetics.svg",
+    thumbnail: "/thumbnails/biology-genetics-301.svg",
     instructor: {
       name: "Pr. Fatima Zahra",
       avatar: "/avatars/fatima.svg",
@@ -1299,19 +1291,19 @@ export const courses: Course[] = [
             id: "l1",
             title: { fr: "Les lois de Mendel", en: "Mendel's Laws", ar: "قوانين مندل" },
             duration: "18:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Les expériences fondatrices de Mendel sur les petits pois.",
               en: "Mendel's founding experiments on pea plants.",
               ar: "تجارب مندل الأساسية على نبات البازلاء.",
             },
-            documents: [{ name: "mendel-lois.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l2",
             title: { fr: "Dominance et récessivité", en: "Dominance and Recessivity", ar: "السيادة والتنحي" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Comprendre les gènes dominants et récessifs.",
               en: "Understanding dominant and recessive genes.",
@@ -1322,13 +1314,13 @@ export const courses: Course[] = [
             id: "l3",
             title: { fr: "Croisements génétiques", en: "Genetic Crosses", ar: "التهجينات الجينية" },
             duration: "22:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Utiliser le tableau de Punnett pour prédire la descendance.",
               en: "Use Punnett squares to predict offspring.",
               ar: "استخدام مربع بانيت للتنبؤ بالنسل.",
             },
-            documents: [{ name: "croisements-exercices.pdf", url: "/documents/placeholder.pdf" }],
+
           },
         ],
       },
@@ -1340,19 +1332,19 @@ export const courses: Course[] = [
             id: "l4",
             title: { fr: "Structure de l'ADN", en: "DNA Structure", ar: "بنية الحمض النووي" },
             duration: "15:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "La double hélice d'ADN et les bases azotées.",
               en: "The DNA double helix and nitrogenous bases.",
               ar: "اللولب المزدوج للحمض النووي والقواعد النيتروجينية.",
             },
-            documents: [{ name: "adn-structure.pdf", url: "/documents/placeholder.pdf" }],
+
           },
           {
             id: "l5",
             title: { fr: "Réplication et transcription", en: "Replication and Transcription", ar: "التضاعف والنسخ" },
             duration: "22:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Comment l'ADN se copie et comment l'ARN est synthétisé.",
               en: "How DNA copies itself and how RNA is synthesized.",
@@ -1363,7 +1355,7 @@ export const courses: Course[] = [
             id: "l6",
             title: { fr: "Mutations génétiques", en: "Genetic Mutations", ar: "الطفرات الجينية" },
             duration: "20:00",
-            videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+            videoUrl: "",
             description: {
               fr: "Les types de mutations et leurs conséquences sur l'organisme.",
               en: "Types of mutations and their consequences for the organism.",
@@ -3324,576 +3316,6 @@ export function getExamQuestionPool(level: Level): ExamQuestionRef[] {
 
 export function chapterHasQuiz(courseId: string, chapterId: string): boolean {
   return Boolean(quizzes[courseId]?.[chapterId]);
-}
-
-// ——— Course extras: learning outcomes, prerequisites, reviews (mock) ———
-
-export type Review = {
-  author: string;
-  rating: number;
-  text: { fr: string; en: string; ar: string };
-  date: string;
-};
-
-type CourseExtras = {
-  outcomes: { fr: string; en: string; ar: string }[];
-  prerequisiteId?: string;
-  reviews: Review[];
-};
-
-const defaultOutcomes: CourseExtras["outcomes"] = [
-  {
-    fr: "Comprendre les notions clés du chapitre, pas à pas",
-    en: "Understand the chapter's key concepts, step by step",
-    ar: "فهم المفاهيم الأساسية للفصل خطوة بخطوة",
-  },
-  {
-    fr: "T'entraîner avec des exercices corrigés en vidéo",
-    en: "Practice with video-corrected exercises",
-    ar: "التدرب بتمارين مصححة بالفيديو",
-  },
-  {
-    fr: "Préparer tes contrôles avec les fiches PDF",
-    en: "Prepare for tests with the PDF sheets",
-    ar: "التحضير للفروض بملفات PDF",
-  },
-  {
-    fr: "Valider chaque chapitre avec un quiz",
-    en: "Validate each chapter with a quiz",
-    ar: "التحقق من كل فصل باختبار",
-  },
-];
-
-const courseExtras: Record<string, Partial<CourseExtras>> = {
-  "math-algebra-101": {
-    outcomes: [
-      {
-        fr: "Traduire un problème en expression algébrique",
-        en: "Translate a problem into an algebraic expression",
-        ar: "ترجمة مسألة إلى تعبير جبري",
-      },
-      {
-        fr: "Résoudre des équations du premier degré avec méthode",
-        en: "Solve first-degree equations methodically",
-        ar: "حل معادلات الدرجة الأولى بمنهجية",
-      },
-      {
-        fr: "Maîtriser les systèmes d'équations (substitution, élimination)",
-        en: "Master systems of equations (substitution, elimination)",
-        ar: "إتقان أنظمة المعادلات (التعويض والحذف)",
-      },
-      {
-        fr: "Résoudre et représenter des inégalités",
-        en: "Solve and represent inequalities",
-        ar: "حل المتراجحات وتمثيلها",
-      },
-    ],
-    reviews: [
-      {
-        author: "Lina M.",
-        rating: 5,
-        text: {
-          fr: "Les schémas m'ont enfin fait comprendre les équations. Les PDF sont super utiles avant un contrôle.",
-          en: "The diagrams finally made me understand equations. The PDFs are so useful before a test.",
-          ar: "الرسوم جعلتني أفهم المعادلات أخيراً. ملفات PDF مفيدة جداً قبل الفرض.",
-        },
-        date: "2026-05-14",
-      },
-      {
-        author: "Yanis B.",
-        rating: 5,
-        text: {
-          fr: "Le prof explique doucement et refait chaque exemple. J'ai remonté ma moyenne de 3 points.",
-          en: "The teacher explains calmly and reworks every example. My average went up 3 points.",
-          ar: "الأستاذ يشرح بهدوء ويعيد كل مثال. ارتفع معدلي بثلاث نقاط.",
-        },
-        date: "2026-04-02",
-      },
-      {
-        author: "Sara K.",
-        rating: 4,
-        text: {
-          fr: "Très clair. J'aurais aimé encore plus d'exercices sur les systèmes.",
-          en: "Very clear. I'd have liked even more exercises on systems.",
-          ar: "واضح جداً. كنت أتمنى تمارين أكثر عن الأنظمة.",
-        },
-        date: "2026-03-19",
-      },
-    ],
-  },
-  "math-geometry-201": {
-    prerequisiteId: "math-algebra-101",
-    outcomes: [
-      {
-        fr: "Identifier les propriétés des triangles, quadrilatères et cercles",
-        en: "Identify the properties of triangles, quadrilaterals and circles",
-        ar: "تحديد خصائص المثلثات والرباعيات والدوائر",
-      },
-      {
-        fr: "Démontrer avec les théorèmes de Pythagore et de Thalès",
-        en: "Prove statements using the Pythagorean and Thales theorems",
-        ar: "البرهنة باستعمال نظريتي فيثاغورس وطاليس",
-      },
-      {
-        fr: "Calculer aires et périmètres de figures composées",
-        en: "Calculate the area and perimeter of composite figures",
-        ar: "حساب مساحات ومحيطات الأشكال المركبة",
-      },
-      {
-        fr: "Construire une figure géométrique à partir d'un énoncé",
-        en: "Construct a geometric figure from a written statement",
-        ar: "إنشاء شكل هندسي انطلاقاً من نص المسألة",
-      },
-    ],
-    reviews: [
-      {
-        author: "Nadia F.",
-        rating: 5,
-        text: {
-          fr: "Le prof Benali rend les démonstrations logiques, pas juste à apprendre par cœur.",
-          en: "Pr. Benali makes the proofs feel logical, not just something to memorize.",
-          ar: "الأستاذ بنعلي يجعل البراهين منطقية وليست مجرد حفظ.",
-        },
-        date: "2026-05-02",
-      },
-      {
-        author: "Omar T.",
-        rating: 4,
-        text: {
-          fr: "Bon rythme, un peu rapide sur Thalès mais les fiches PDF rattrapent ça.",
-          en: "Good pace, a bit fast on Thales but the PDF sheets make up for it.",
-          ar: "إيقاع جيد، سريع قليلاً في نظرية طاليس لكن ملفات PDF تعوض ذلك.",
-        },
-        date: "2026-03-27",
-      },
-    ],
-  },
-  "math-statistics-102": {
-    outcomes: [
-      {
-        fr: "Organiser des données avec tableaux et graphiques",
-        en: "Organize data using tables and charts",
-        ar: "تنظيم المعطيات بجداول ورسوم بيانية",
-      },
-      {
-        fr: "Calculer moyenne, médiane et écart-type d'une série",
-        en: "Calculate the mean, median and standard deviation of a series",
-        ar: "حساب المتوسط والوسيط والانحراف المعياري لسلسلة",
-      },
-      {
-        fr: "Calculer une probabilité simple ou conditionnelle",
-        en: "Calculate a simple or conditional probability",
-        ar: "حساب احتمال بسيط أو شرطي",
-      },
-      {
-        fr: "Interpréter un résultat statistique dans un contexte réel",
-        en: "Interpret a statistical result in a real-world context",
-        ar: "تفسير نتيجة إحصائية في سياق واقعي",
-      },
-    ],
-    reviews: [
-      {
-        author: "Camille R.",
-        rating: 5,
-        text: {
-          fr: "Les probabilités enfin claires grâce aux exemples avec des dés et des cartes.",
-          en: "Probability finally made sense thanks to the dice and card examples.",
-          ar: "أصبحت الاحتمالات واضحة أخيراً بفضل أمثلة النرد والأوراق.",
-        },
-        date: "2026-04-18",
-      },
-      {
-        author: "Yassine H.",
-        rating: 4,
-        text: {
-          fr: "Très utile pour le brevet, j'aurais aimé un exercice de synthèse en plus.",
-          en: "Very useful for the exam, I'd have liked one more synthesis exercise.",
-          ar: "مفيد جداً للامتحان، كنت أتمنى تمريناً تركيبياً إضافياً.",
-        },
-        date: "2026-02-11",
-      },
-    ],
-  },
-  "math-trigonometry-301": {
-    prerequisiteId: "math-geometry-201",
-    outcomes: [
-      {
-        fr: "Utiliser sinus, cosinus et tangente dans un triangle rectangle",
-        en: "Use sine, cosine and tangent in a right triangle",
-        ar: "استعمال الجيب وجيب التمام والظل في مثلث قائم الزاوية",
-      },
-      {
-        fr: "Convertir entre degrés et radians",
-        en: "Convert between degrees and radians",
-        ar: "التحويل بين الدرجات والراديان",
-      },
-      {
-        fr: "Lire et tracer le cercle trigonométrique",
-        en: "Read and sketch the trigonometric (unit) circle",
-        ar: "قراءة ورسم الدائرة المثلثية",
-      },
-      {
-        fr: "Résoudre une équation trigonométrique simple",
-        en: "Solve a simple trigonometric equation",
-        ar: "حل معادلة مثلثية بسيطة",
-      },
-    ],
-    reviews: [
-      {
-        author: "Ines D.",
-        rating: 5,
-        text: {
-          fr: "Le cercle trigonométrique animé a tout changé, je visualise enfin les angles.",
-          en: "The animated unit circle changed everything — I finally visualize the angles.",
-          ar: "الدائرة المثلثية المتحركة غيّرت كل شيء، أصبحت أتخيل الزوايا أخيراً.",
-        },
-        date: "2026-05-09",
-      },
-      {
-        author: "Karim S.",
-        rating: 4,
-        text: {
-          fr: "Exigeant mais bien expliqué, indispensable avant la trigonométrie du lycée.",
-          en: "Demanding but well explained — essential before high-school trigonometry.",
-          ar: "صعب لكن مشروح جيداً، ضروري قبل حساب المثلثات في الثانوي.",
-        },
-        date: "2026-03-30",
-      },
-    ],
-  },
-  "physics-mechanics-101": {
-    outcomes: [
-      {
-        fr: "Décrire un mouvement avec vitesse et trajectoire",
-        en: "Describe a motion using speed and trajectory",
-        ar: "وصف حركة باستعمال السرعة والمسار",
-      },
-      {
-        fr: "Appliquer les lois de Newton à des situations concrètes",
-        en: "Apply Newton's laws to concrete situations",
-        ar: "تطبيق قوانين نيوتن على حالات ملموسة",
-      },
-      {
-        fr: "Représenter les forces qui s'exercent sur un objet",
-        en: "Represent the forces acting on an object",
-        ar: "تمثيل القوى المؤثرة على جسم",
-      },
-      {
-        fr: "Calculer le travail et l'énergie mécanique",
-        en: "Calculate work and mechanical energy",
-        ar: "حساب الشغل والطاقة الميكانيكية",
-      },
-    ],
-    reviews: [
-      {
-        author: "Sofia L.",
-        rating: 5,
-        text: {
-          fr: "La Dre Tazi utilise plein d'exemples du quotidien, ça rend la mécanique concrète.",
-          en: "Dr. Tazi uses lots of everyday examples, which makes mechanics feel concrete.",
-          ar: "الدكتورة تازي تستعمل أمثلة يومية كثيرة، مما يجعل الميكانيكا ملموسة.",
-        },
-        date: "2026-04-25",
-      },
-      {
-        author: "Adam Z.",
-        rating: 5,
-        text: {
-          fr: "Les schémas de forces sont hyper clairs, j'ai compris Newton en une vidéo.",
-          en: "The force diagrams are super clear, I understood Newton in one video.",
-          ar: "رسوم القوى واضحة جداً، فهمت قوانين نيوتن في فيديو واحد.",
-        },
-        date: "2026-03-08",
-      },
-    ],
-  },
-  "physics-electricity-101": {
-    outcomes: [
-      {
-        fr: "Distinguer circuit série et circuit dérivation",
-        en: "Distinguish series circuits from parallel circuits",
-        ar: "التمييز بين الدارة على التوالي والدارة على التوازي",
-      },
-      {
-        fr: "Appliquer la loi d'Ohm pour calculer tension, intensité et résistance",
-        en: "Apply Ohm's law to calculate voltage, current and resistance",
-        ar: "تطبيق قانون أوم لحساب التوتر والشدة والمقاومة",
-      },
-      {
-        fr: "Lire et dessiner un schéma électrique normalisé",
-        en: "Read and draw a standard circuit diagram",
-        ar: "قراءة ورسم مخطط كهربائي معياري",
-      },
-      {
-        fr: "Adopter les bons réflexes de sécurité électrique",
-        en: "Adopt correct electrical safety habits",
-        ar: "اتباع قواعد السلامة الكهربائية الصحيحة",
-      },
-    ],
-    reviews: [
-      {
-        author: "Lucas P.",
-        rating: 4,
-        text: {
-          fr: "La loi d'Ohm expliquée avec une analogie de tuyau d'eau, très efficace.",
-          en: "Ohm's law explained with a water-pipe analogy — very effective.",
-          ar: "قانون أوم مشروح بتشبيه أنبوب الماء، فعّال جداً.",
-        },
-        date: "2026-05-01",
-      },
-      {
-        author: "Nour B.",
-        rating: 5,
-        text: {
-          fr: "Les schémas de circuits sont propres et les exercices progressifs.",
-          en: "The circuit diagrams are clean and the exercises build up nicely.",
-          ar: "المخططات واضحة والتمارين متدرجة بشكل جيد.",
-        },
-        date: "2026-02-20",
-      },
-    ],
-  },
-  "physics-optics-102": {
-    prerequisiteId: "physics-mechanics-101",
-    outcomes: [
-      {
-        fr: "Expliquer la propagation rectiligne de la lumière",
-        en: "Explain the rectilinear propagation of light",
-        ar: "شرح الانتشار المستقيمي للضوء",
-      },
-      {
-        fr: "Construire l'image formée par une lentille convergente",
-        en: "Construct the image formed by a converging lens",
-        ar: "إنشاء الصورة المتكونة عبر عدسة مجمّعة",
-      },
-      {
-        fr: "Distinguer réflexion et réfraction de la lumière",
-        en: "Distinguish light reflection from refraction",
-        ar: "التمييز بين انعكاس الضوء وانكساره",
-      },
-      {
-        fr: "Relier les phénomènes optiques au fonctionnement de l'œil",
-        en: "Connect optical phenomena to how the eye works",
-        ar: "ربط الظواهر الضوئية بعمل العين",
-      },
-    ],
-    reviews: [
-      {
-        author: "Manel A.",
-        rating: 5,
-        text: {
-          fr: "Les tracés de rayons lumineux sont animés, ça change tout pour comprendre les lentilles.",
-          en: "The light-ray diagrams are animated, which makes lenses so much easier to grasp.",
-          ar: "رسوم الأشعة الضوئية متحركة، وهذا يسهّل فهم العدسات كثيراً.",
-        },
-        date: "2026-04-12",
-      },
-      {
-        author: "Rayan M.",
-        rating: 4,
-        text: {
-          fr: "Chapitre court mais dense, il faut revoir les vidéos deux fois.",
-          en: "Short but dense chapter — worth watching the videos twice.",
-          ar: "فصل قصير لكنه كثيف، يستحق مشاهدة الفيديوهات مرتين.",
-        },
-        date: "2026-01-30",
-      },
-    ],
-  },
-  "biology-cells-101": {
-    outcomes: [
-      {
-        fr: "Nommer les organites de la cellule et leur rôle",
-        en: "Name the cell's organelles and their role",
-        ar: "تسمية عضيات الخلية ودورها",
-      },
-      {
-        fr: "Comparer cellule animale et cellule végétale",
-        en: "Compare an animal cell to a plant cell",
-        ar: "مقارنة الخلية الحيوانية والخلية النباتية",
-      },
-      {
-        fr: "Décrire les étapes de la division cellulaire",
-        en: "Describe the stages of cell division",
-        ar: "وصف مراحل الانقسام الخلوي",
-      },
-      {
-        fr: "Utiliser un microscope et interpréter une observation",
-        en: "Use a microscope and interpret an observation",
-        ar: "استعمال المجهر وتفسير الملاحظة",
-      },
-    ],
-    reviews: [
-      {
-        author: "Zineb K.",
-        rating: 5,
-        text: {
-          fr: "Les schémas de cellules sont magnifiques et bien légendés.",
-          en: "The cell diagrams are beautiful and clearly labeled.",
-          ar: "رسوم الخلايا جميلة ومُعنونة بوضوح.",
-        },
-        date: "2026-05-06",
-      },
-      {
-        author: "Hugo V.",
-        rating: 4,
-        text: {
-          fr: "Très pédagogue, mais j'aurais aimé une vidéo au microscope réel.",
-          en: "Very pedagogical, though I'd have liked footage from a real microscope.",
-          ar: "تربوي جداً، لكن كنت أتمنى فيديو حقيقياً بالمجهر.",
-        },
-        date: "2026-03-15",
-      },
-    ],
-  },
-  "biology-ecology-201": {
-    prerequisiteId: "biology-cells-101",
-    outcomes: [
-      {
-        fr: "Décrire les relations entre êtres vivants dans un écosystème",
-        en: "Describe how living things interact within an ecosystem",
-        ar: "وصف العلاقات بين الكائنات الحية داخل نظام بيئي",
-      },
-      {
-        fr: "Expliquer une chaîne et un réseau alimentaire",
-        en: "Explain a food chain and a food web",
-        ar: "شرح السلسلة والشبكة الغذائية",
-      },
-      {
-        fr: "Analyser l'impact humain sur un milieu naturel",
-        en: "Analyze human impact on a natural environment",
-        ar: "تحليل تأثير الإنسان على وسط طبيعي",
-      },
-      {
-        fr: "Proposer des gestes concrets pour préserver la biodiversité",
-        en: "Suggest concrete actions to preserve biodiversity",
-        ar: "اقتراح إجراءات ملموسة للحفاظ على التنوع البيولوجي",
-      },
-    ],
-    reviews: [
-      {
-        author: "Salma E.",
-        rating: 5,
-        text: {
-          fr: "Cours très concret, avec des exemples de forêts et rivières près de chez moi.",
-          en: "Very concrete course, with examples of forests and rivers near where I live.",
-          ar: "درس ملموس جداً بأمثلة عن غابات وأنهار قريبة من منزلي.",
-        },
-        date: "2026-04-29",
-      },
-      {
-        author: "Mathis G.",
-        rating: 4,
-        text: {
-          fr: "J'ai adoré le chapitre sur les réseaux alimentaires, bien illustré.",
-          en: "I loved the food-web chapter, really well illustrated.",
-          ar: "أحببت فصل الشبكات الغذائية، موضح بشكل جيد.",
-        },
-        date: "2026-02-14",
-      },
-    ],
-  },
-  "biology-human-body-102": {
-    outcomes: [
-      {
-        fr: "Situer les grands systèmes du corps humain et leur fonction",
-        en: "Locate the body's major systems and their function",
-        ar: "تحديد الأجهزة الكبرى لجسم الإنسان ووظيفتها",
-      },
-      {
-        fr: "Expliquer le trajet de l'air et du sang dans l'organisme",
-        en: "Explain the path of air and blood through the body",
-        ar: "شرح مسار الهواء والدم داخل الجسم",
-      },
-      {
-        fr: "Décrire le rôle du système digestif dans la nutrition",
-        en: "Describe the digestive system's role in nutrition",
-        ar: "وصف دور الجهاز الهضمي في التغذية",
-      },
-      {
-        fr: "Relier hygiène de vie et bon fonctionnement du corps",
-        en: "Connect lifestyle habits to how well the body functions",
-        ar: "ربط نمط الحياة الصحي بحسن سير الجسم",
-      },
-    ],
-    reviews: [
-      {
-        author: "Aya R.",
-        rating: 5,
-        text: {
-          fr: "La Pre Zahra explique le corps humain simplement, j'ai adoré le chapitre circulation.",
-          en: "Pr. Zahra explains the human body simply, I loved the circulation chapter.",
-          ar: "الأستاذة زهراء تشرح جسم الإنسان ببساطة، أحببت فصل الدورة الدموية.",
-        },
-        date: "2026-05-11",
-      },
-      {
-        author: "Noah C.",
-        rating: 5,
-        text: {
-          fr: "Les animations du système respiratoire sont bluffantes de clarté.",
-          en: "The respiratory system animations are impressively clear.",
-          ar: "رسوم الجهاز التنفسي المتحركة واضحة بشكل مذهل.",
-        },
-        date: "2026-03-22",
-      },
-    ],
-  },
-  "biology-genetics-301": {
-    outcomes: [
-      {
-        fr: "Expliquer ce qu'est un gène et un chromosome",
-        en: "Explain what a gene and a chromosome are",
-        ar: "شرح ماهية المورثة والصبغي",
-      },
-      {
-        fr: "Construire et lire un arbre généalogique",
-        en: "Build and read a family (pedigree) tree",
-        ar: "إنشاء وقراءة شجرة نسب",
-      },
-      {
-        fr: "Prévoir la transmission d'un caractère héréditaire simple",
-        en: "Predict the transmission of a simple hereditary trait",
-        ar: "توقع انتقال صفة وراثية بسيطة",
-      },
-      {
-        fr: "Distinguer information génétique et environnement",
-        en: "Distinguish genetic information from environmental factors",
-        ar: "التمييز بين المعلومة الوراثية والعامل البيئي",
-      },
-    ],
-    reviews: [
-      {
-        author: "Chaimae O.",
-        rating: 5,
-        text: {
-          fr: "La double hélice enfin comprise grâce aux schémas 3D.",
-          en: "I finally understood the double helix thanks to the 3D diagrams.",
-          ar: "فهمت اللولب المزدوج أخيراً بفضل الرسوم ثلاثية الأبعاد.",
-        },
-        date: "2026-05-03",
-      },
-      {
-        author: "Ethan F.",
-        rating: 4,
-        text: {
-          fr: "Chapitre exigeant mais les exemples d'arbres généalogiques aident beaucoup.",
-          en: "Demanding chapter, but the pedigree-tree examples help a lot.",
-          ar: "فصل صعب لكن أمثلة أشجار النسب تساعد كثيراً.",
-        },
-        date: "2026-02-27",
-      },
-    ],
-  },
-};
-
-export function getCourseExtras(courseId: string): CourseExtras {
-  const extras = courseExtras[courseId] ?? {};
-  return {
-    outcomes: extras.outcomes ?? defaultOutcomes,
-    prerequisiteId: extras.prerequisiteId,
-    reviews: extras.reviews ?? [],
-  };
 }
 
 // ——— Teachers (derived from course instructors) ———

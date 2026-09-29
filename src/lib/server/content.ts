@@ -1,6 +1,7 @@
 import { DbUser, findUserById, getContentDb, isEnrolledIn } from "./db";
 import { courses as seedCourseList, getCourse as getSeedCourse } from "@/lib/data";
 import type { Course, QuizQuestion } from "@/lib/data";
+import { playableVideoUrl } from "@/lib/media";
 
 export type LocalizedText = { fr: string; en: string; ar: string };
 export type CourseInput = {
@@ -120,7 +121,7 @@ function publicCourse(row: CourseRow, chapters: ChapterRow[], lessons: LessonRow
       avatar: row.instructor_avatar,
       bio: { fr: row.instructor_bio_fr, en: row.instructor_bio_en, ar: row.instructor_bio_ar },
     },
-    totalLessons: row.total_lessons,
+    totalLessons: lessons.length,
     totalHours: row.total_hours,
     studentCount: row.student_count,
     rating: row.rating,
@@ -131,9 +132,9 @@ function publicCourse(row: CourseRow, chapters: ChapterRow[], lessons: LessonRow
         id: lesson.id,
         title: { fr: lesson.title_fr, en: lesson.title_en, ar: lesson.title_ar },
         duration: lesson.duration,
-        videoUrl: lesson.video_url,
+        videoUrl: playableVideoUrl(lesson.video_url) ?? "",
         description: { fr: lesson.description_fr, en: lesson.description_en, ar: lesson.description_ar },
-        ...(documents.has(`${chapter.id}:${lesson.id}`) ? { documents: documents.get(`${chapter.id}:${lesson.id}`) } : {}),
+        ...(documents.has(`${chapter.id}:${lesson.id}`) ? { documents: documents.get(`${chapter.id}:${lesson.id}`)?.filter((document) => document.url !== "/documents/placeholder.pdf") } : {}),
       })),
     })),
   };

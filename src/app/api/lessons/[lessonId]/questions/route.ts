@@ -50,7 +50,7 @@ export async function POST(request: Request, context: { params: Promise<{ lesson
   }
   const auth = await authorizeLessonQa(request, lessonId, { enrolledOnly: true });
   if ("error" in auth) return auth.error;
-  if (!auth.enrolled) return NextResponse.json({ success: false }, { status: 403 });
+  if (!auth.enrolled && !auth.isStaff) return NextResponse.json({ success: false }, { status: 403 });
   try {
     const payload = (await request.json()) as { body?: unknown };
     const body = plainText(payload.body);

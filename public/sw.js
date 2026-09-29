@@ -1,5 +1,5 @@
 // Offline shell plus downloaded lesson documents.
-const CACHE_NAME = "layaida-offline-v2";
+const CACHE_NAME = "layaida-offline-v3";
 const OFFLINE_SHELL = [
   "/",
   "/offline",
@@ -30,7 +30,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  if (request.mode === "navigate") {
+  if (request.mode === "navigate" && !url.pathname.startsWith("/documents/")) {
     event.respondWith(
       fetch(request).catch(async () => {
         const cache = await caches.open(CACHE_NAME);

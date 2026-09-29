@@ -135,8 +135,9 @@ async function smtpSend(mail: Mail): Promise<void> {
 
 export async function sendMail(mail: Mail): Promise<boolean> {
   if (devMailLogEnabled()) {
-    console.log(`[mail:dev] to=${mail.to} subject=${JSON.stringify(mail.subject)}\n${mail.text}`);
-    return true;
+    // Delivery cannot be claimed in environments without SMTP. Never log
+    // passwordless tokens or the contents of an activation message.
+    return false;
   }
   try {
     await smtpSend(mail);

@@ -29,10 +29,11 @@ import { ProgressBar } from "@/components/Progress";
 import { CelebrationCheck } from "@/components/Celebration";
 import { LiveSessionLink } from "@/components/LiveSessionLink";
 import { VideoControls, YouTubePlayer } from "@/components/VideoControls";
-import { TranscriptLine, TranscriptPanel } from "@/components/TranscriptPanel";
 import { QuestionThread } from "@/components/QuestionThread";
 import { formatNumber } from "@/lib/i18n";
 import { subjectColors, Course } from "@/lib/data";
+import { playableVideoUrl } from "@/lib/media";
+import { WORKSHEET_URL } from "@/components/WorksheetCard";
 import { useContent } from "@/lib/content-context";
 import {
   isLessonCompleted,
@@ -55,7 +56,7 @@ import {
   getDataSaverEnabled,
 } from "@/lib/progress";
 
-type Tab = "about" | "transcript" | "notes" | "questions" | "documents";
+type Tab = "about" | "notes" | "questions" | "documents";
 
 const QUIZ_PASS_RATIO = 0.6;
 
@@ -141,7 +142,11 @@ export default function LessonPage({
   const { courseId, lessonId } = use(params);
   const { locale, t, dir } = useLocale();
   const { user, isLoading } = useAuth();
-  const { getLesson, getAllLessons, chapterHasQuiz } = useContent();
+  const { getLesson, getAllLessons, chapterHasQuiz, canAccessCourse, isFreeCourse, getQuiz, loading: contentLoading } = useContent();
+  const result = getLesson(courseId, lessonId);
+  const videoUrl = playableVideoUrl(result?.lesson.videoUrl);
+  const documentOnly = !videoUrl && Boolean(result?.lesson.documents?.length);
+  const accessible = canAccessCourse(courseId);
   const router = useRouter();
   const { showToast } = useToast();
 
@@ -171,22 +176,23 @@ export default function LessonPage({
   useOverlay(drawerOpen, closeDrawer, drawerPanelRef);
 
   useEffect(() => {
-    if (!isLoading && !user) router.push("/signin");
+    if (!isLoading && !user) router.push(`/signin?next=${encodeURIComponent(`/course/${courseId}/lesson/${lessonId}`)}`);
   }, [user, isLoading, router]);
 
   useEffect(() => {
     migrateLegacyProgress();
-    setEnrolled(isEnrolled(courseId));
+    setEnrolled(isFreeCourse(courseId) ? isEnrolled(courseId) : accessible);
     setCompleted(isLessonCompleted(courseId, lessonId));
     setCompletedIds(getCompletedLessonIds(courseId));
     setNotes(getNotes(courseId, lessonId));
-    setTab("about");
+    setTab(documentOnly ? "documents" : "about");
+    setPreviewOpen(null);
     setCountdown(null);
     setDrawerOpen(false);
     setCelebrate("idle");
     setDataSaver(getDataSaverEnabled());
     if (user) recordActiveDay();
-  }, [courseId, lessonId, user]);
+  }, [courseId, lessonId, user, documentOnly, accessible, isFreeCourse]);
 
   // Celebration checkmark: brief entrance, hold, then fade out.
   useEffect(() => {
@@ -209,6 +215,7 @@ export default function LessonPage({
   // position, poll real playback position (not a wall-clock timer) to persist
   // it and to auto-mark the lesson viewed once ≥80% watched.
   useEffect(() => {
+    if (!videoUrl || !accessible || !user) return;
     let cancelled = false;
     let interval: ReturnType<typeof setInterval> | null = null;
     let markedViewed = false;
@@ -222,7 +229,8 @@ export default function LessonPage({
             if (cancelled) return;
             setPlayer(event.target);
             const resumeAt = getResumePosition(courseId, lessonId);
-            const linkedAt = Number(new URLSearchParams(window.location.search).get("t"));
+            const linkedValue = new URLSearchParams(window.location.search).get("t");
+            const linkedAt = linkedValue === null ? NaN : Number(linkedValue);
             const startAt = Number.isFinite(linkedAt) && linkedAt >= 0 ? linkedAt : resumeAt;
             if (startAt > 0) event.target.seekTo(startAt, true);
             interval = setInterval(() => {
@@ -254,9 +262,8 @@ export default function LessonPage({
       playerRef.current = null;
       setPlayer(null);
     };
-  }, [courseId, lessonId, dataSaver]);
+  }, [courseId, lessonId, dataSaver, videoUrl, accessible, user]);
 
-  const result = getLesson(courseId, lessonId);
   const allLessons = result ? getAllLessons(result.course) : [];
   const currentIndex = allLessons.findIndex((l) => l.id === lessonId);
   const nextLesson = currentIndex >= 0 && currentIndex < allLessons.length - 1 ? allLessons[currentIndex + 1] : null;
@@ -277,7 +284,7 @@ export default function LessonPage({
     return () => clearTimeout(id);
   }, [countdown, goNext]);
 
-  if (isLoading || !user) {
+  if (isLoading || contentLoading || !user) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-bg">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
@@ -296,9 +303,13 @@ export default function LessonPage({
     );
   }
 
+  if (!accessible) {
+    return <div className="mx-auto max-w-xl px-4 py-16 text-center"><h1 className="text-[22px] font-semibold text-ink">{t.platform.paidAccess}</h1><p className="mt-3 text-[15px] text-muted">{t.platform.noLessonAccess}</p><ButtonLink href={`/courses?subject=${result.course.subject}`} className="mt-5">{t.platform.choosePlan}</ButtonLink></div>;
+  }
+
   const { lesson, course } = result;
   const prevLesson = currentIndex > 0 ? allLessons[currentIndex - 1] : null;
-  const progress = allLessons.length ? Math.round((completedIds.size / allLessons.length) * 100) : 0;
+  const progress = allLessons.length ? Math.round((allLessons.filter((item) => completedIds.has(item.id)).length / allLessons.length) * 100) : 0;
   const colors = subjectColors[course.subject];
 
   const handleMarkComplete = () => {
@@ -323,14 +334,6 @@ export default function LessonPage({
     addNote(courseId, lessonId, ts, noteText.trim());
     setNotes(getNotes(courseId, lessonId));
     setNoteText("");
-  };
-
-  const handleTranscriptHighlight = (line: TranscriptLine) => {
-    const seconds = Math.floor(line.start);
-    const ts = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
-    addNote(courseId, lessonId, ts, t.notes.fromTranscript, line.text);
-    setNotes(getNotes(courseId, lessonId));
-    setTab("notes");
   };
 
   const PrevChevron = dir === "rtl" ? ChevronRight : ChevronLeft;
@@ -405,10 +408,9 @@ export default function LessonPage({
 
   const TABS: [Tab, string][] = [
     ["about", t.lesson.about],
-    ["transcript", t.video.transcript],
     ["notes", t.lesson.myNotes],
     ["questions", t.qa.questions],
-    ["documents", t.lesson.resources],
+    ...(lesson.documents?.length ? [["documents", t.lesson.resources] as [Tab, string]] : []),
   ];
   const onTabsKeyDown = rovingTabIndexHandler(
     tabListRef,
@@ -450,14 +452,14 @@ export default function LessonPage({
       <div className="mx-auto flex w-full max-w-[1400px] flex-1">
         {/* Main */}
         <main className="page-enter min-w-0 flex-1 px-4 py-6 sm:px-6">
-          {/* Video + desktop transcript */}
-          <div className="grid overflow-hidden rounded-card bg-ink shadow-card lg:grid-cols-[minmax(0,1fr)_320px]">
+          {/* Recording or document-only lesson */}
+          {videoUrl ? <div className="grid overflow-hidden rounded-card bg-ink shadow-card">
             <div className="min-w-0">
               <div className="relative aspect-video">
               <iframe
                 ref={iframeRef}
                 id={`yt-player-${courseId}-${lessonId}`}
-                src={withPlayerParams(lesson.videoUrl, dataSaver)}
+                src={withPlayerParams(videoUrl, dataSaver)}
                 className="absolute inset-0 h-full w-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
@@ -484,29 +486,13 @@ export default function LessonPage({
                 labels={t.video}
               />
             </div>
-            <div className="hidden max-h-[calc((100vw-368px)*9/16+56px)] min-h-0 border-s border-border lg:block">
-              <TranscriptPanel
-                videoUrl={lesson.videoUrl}
-                locale={locale}
-                currentTime={currentTime}
-                onSeek={(seconds) => playerRef.current?.seekTo(seconds, true)}
-                onHighlight={handleTranscriptHighlight}
-                labels={{
-                  title: t.video.transcript,
-                  loading: t.video.transcriptLoading,
-                  unavailableTitle: t.video.transcriptUnavailableTitle,
-                  unavailableBody: t.video.transcriptUnavailableBody,
-                  highlight: t.video.highlightAsNote,
-                }}
-              />
-            </div>
-          </div>
+          </div> : <section className="rounded-card border border-border bg-surface p-6"><div className="flex items-start gap-4"><FileText className="h-7 w-7 shrink-0 text-primary" aria-hidden="true" /><div><p className="text-[13px] font-medium text-primary">{t.platform.noRecording}</p><p className="mt-2 text-[15px] leading-relaxed text-slate">{lesson.description[locale]}</p></div></div>{documentOnly && <div className="mt-4 flex flex-wrap gap-3">{lesson.documents?.map((document) => <ButtonLink key={document.url} href={document.url} target="_blank" rel="noopener noreferrer" variant="secondary">{t.platform.viewPdf}</ButtonLink>)}</div>}</section>}
 
           {/* Title + mark complete */}
           <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
             <div>
               <h1 className="text-[22px] font-semibold text-ink">{lesson.title[locale]}</h1>
-              <p className="mt-1 font-mono text-[11px] text-muted">{lesson.duration}</p>
+              {videoUrl && <p className="mt-1 font-mono text-[11px] text-muted">{lesson.duration}</p>}
             </div>
             <Button variant={completed ? "secondary" : "primary"} onClick={handleMarkComplete}>
               <Check className="h-4 w-4" aria-hidden="true" />
@@ -515,7 +501,7 @@ export default function LessonPage({
           </div>
 
           {liveSessions
-            .filter((session) => session.lessonId === lessonId)
+            .filter((session) => session.lessonId === lessonId || (!session.lessonId && session.chapterId === result.chapter.id))
             .map((session) => (
               <LiveSessionLink
                 key={session.lessonId}
@@ -560,7 +546,7 @@ export default function LessonPage({
                 aria-controls={`panel-${value}`}
                 tabIndex={tab === value ? 0 : -1}
                 onClick={() => setTab(value)}
-                className={`-mb-px min-h-11 shrink-0 border-b-2 px-3 text-[13px] font-medium transition-[border-color,color,transform] duration-[var(--duration-base)] ease-[var(--ease-out-custom)] active:scale-[0.98] sm:px-4 sm:text-[15px] ${value === "transcript" ? "lg:hidden" : ""} ${
+                className={`-mb-px min-h-11 shrink-0 border-b-2 px-3 text-[13px] font-medium transition-[border-color,color,transform] duration-[var(--duration-base)] ease-[var(--ease-out-custom)] active:scale-[0.98] sm:px-4 sm:text-[15px] ${
                   tab === value ? "border-primary text-primary" : "border-transparent text-muted hover:text-ink"
                 }`}
               >
@@ -571,14 +557,15 @@ export default function LessonPage({
 
           <div className="py-5">
             {tab === "about" && (
-              <p
+              <div
                 role="tabpanel"
                 id="panel-about"
                 aria-labelledby="tab-about"
                 className="max-w-2xl text-[15px] leading-relaxed text-slate"
               >
-                {lesson.description[locale]}
-              </p>
+                <p>{lesson.description[locale]}</p>
+                {(getQuiz(courseId, result.chapter.id) ?? []).some((question) => question.lessonId === lessonId) && <section className="mt-5"><h2 className="text-[17px] font-semibold text-ink">{t.platform.studyNotes}</h2><ul className="mt-3 space-y-3">{(getQuiz(courseId, result.chapter.id) ?? []).filter((question) => question.lessonId === lessonId).map((question) => <li key={question.id} className="rounded-input bg-surface p-4">{question.explanation[locale]}</li>)}</ul></section>}
+              </div>
             )}
 
             {tab === "notes" && (
@@ -630,26 +617,6 @@ export default function LessonPage({
               </div>
             )}
 
-            {tab === "transcript" && (
-              <div role="tabpanel" id="panel-transcript" aria-labelledby="tab-transcript" className="lg:hidden">
-                <TranscriptPanel
-                  videoUrl={lesson.videoUrl}
-                  locale={locale}
-                  currentTime={currentTime}
-                  onSeek={(seconds) => playerRef.current?.seekTo(seconds, true)}
-                  onHighlight={handleTranscriptHighlight}
-                  labels={{
-                    title: t.video.transcript,
-                    loading: t.video.transcriptLoading,
-                    unavailableTitle: t.video.transcriptUnavailableTitle,
-                    unavailableBody: t.video.transcriptUnavailableBody,
-                    highlight: t.video.highlightAsNote,
-                  }}
-                  compact
-                />
-              </div>
-            )}
-
             {tab === "questions" && (
               <div role="tabpanel" id="panel-questions" aria-labelledby="tab-questions">
                 <QuestionThread
@@ -673,11 +640,11 @@ export default function LessonPage({
                       const previewingThis = previewOpen === i;
                       return (
                         <li key={i} className="rounded-card border border-border bg-surface p-4">
-                          <div className="flex items-center gap-3">
+                          <div className="flex flex-wrap items-center gap-3">
                             <span className={`flex h-10 w-10 items-center justify-center rounded-input ${colors.bg} ${colors.text}`}>
                               <FileText className="h-5 w-5" aria-hidden="true" />
                             </span>
-                            <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink">{doc.name}</span>
+                            <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-ink">{doc.url === WORKSHEET_URL ? t.resources.resourceTitle : doc.name}</span>
                             {downloaded && (
                               <span
                                 className="flex items-center gap-1 text-[13px] text-success"
@@ -701,7 +668,7 @@ export default function LessonPage({
                             </button>
                             <a
                               href={doc.url}
-                              download={doc.name}
+                              download={doc.url === WORKSHEET_URL ? "layaida-fonctions-exponentielles-exercices.pdf" : doc.name}
                               onClick={() => {
                                 recordDocumentDownload(courseId, lessonId, doc.name);
                                 setDownloadTick((n) => n + 1);

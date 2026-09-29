@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { User, Settings2, Lock, Bell, MonitorSmartphone, Gauge } from "lucide-react";
+import { User, Settings2, Lock, MonitorSmartphone, Gauge } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Segmented } from "@/components/Tabs";
@@ -21,8 +21,6 @@ import {
   getWeeklyGoal,
   setPrefs,
   setWeeklyGoal,
-  getNotificationsEnabled,
-  setNotificationsEnabled,
   migrateLegacyProgress,
   getDataSaverEnabled,
   setDataSaverEnabled,
@@ -48,7 +46,6 @@ export default function ProfilePage() {
 
   const [section, setSection] = useState<Section>("account");
   const [goal, setGoal] = useState(4);
-  const [notifications, setNotifications] = useState(true);
   const [dataSaver, setDataSaver] = useState(false);
   const [grade, setGrade] = useState<string>("");
   const [academicStream, setAcademicStream] = useState<AcademicStream | undefined>(undefined);
@@ -68,7 +65,6 @@ export default function ProfilePage() {
     migrateLegacyProgress();
     const prefs = getPrefs();
     setGoal(getWeeklyGoal());
-    setNotifications(getNotificationsEnabled());
     setDataSaver(getDataSaverEnabled());
     setGrade(prefs.grade);
     setAcademicStream(prefs.academicStream);
@@ -281,39 +277,6 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Notifications */}
-                <div className="flex items-center justify-between rounded-card border border-border bg-surface p-6">
-                  <div className="flex items-start gap-3">
-                    <Bell className="mt-0.5 h-5 w-5 text-muted" aria-hidden="true" />
-                    <div>
-                      <h2 className="text-[15px] font-semibold text-ink">{t.profile.notifications}</h2>
-                      <p className="mt-0.5 text-[13px] text-muted">{t.profile.notificationsDesc}</p>
-                    </div>
-                  </div>
-                  <button
-                    role="switch"
-                    aria-checked={notifications}
-                    aria-label={t.profile.notifications}
-                    onClick={() => {
-                      const next = !notifications;
-                      setNotifications(next);
-                      setNotificationsEnabled(next);
-                      showToast(t.profile.savedToast);
-                    }}
-                    className={`relative h-7 w-12 shrink-0 rounded-pill transition-colors duration-[var(--duration-base)] ${
-                      notifications ? "bg-primary" : "bg-mist"
-                    }`}
-                  >
-                    <span
-                      className="absolute start-1 top-1 h-5 w-5 rounded-pill bg-white transition-transform duration-[var(--duration-base)] ease-[var(--ease-out-custom)]"
-                      style={{
-                        transform: notifications
-                          ? `translateX(${dir === "rtl" ? "-" : ""}1.25rem)`
-                          : "translateX(0)",
-                      }}
-                    />
-                  </button>
-                </div>
-
                 {/* Data saver */}
                 <div className="flex items-center justify-between gap-4 rounded-card border border-border bg-surface p-6">
                   <div className="flex items-start gap-3">

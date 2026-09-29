@@ -145,8 +145,8 @@ function text(row: Record<string, unknown>, prefix: string): LocalizedValue {
 function blankCourse(): CourseForm {
   return {
     id: "", isNew: true, subject: "math", level: "middle",
-    title: emptyText, description: emptyText, thumbnail: "/thumbnails/placeholder.svg",
-    instructorName: "", instructorAvatar: "/avatars/placeholder.svg", instructorBio: emptyText,
+    title: emptyText, description: emptyText, thumbnail: "/logo.png",
+    instructorName: "", instructorAvatar: "/logo.png", instructorBio: emptyText,
   };
 }
 

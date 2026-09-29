@@ -29,7 +29,7 @@ export default function QuizPage({ params }: { params: Promise<{ courseId: strin
   const { courseId, chapterId } = use(params);
   const { locale, t, dir } = useLocale();
   const { user, isLoading } = useAuth();
-  const { getCourse, getQuiz } = useContent();
+  const { getCourse, getQuiz, canAccessCourse, loading: contentLoading } = useContent();
   const router = useRouter();
 
   const course = getCourse(courseId);
@@ -75,7 +75,7 @@ export default function QuizPage({ params }: { params: Promise<{ courseId: strin
     }
   }, [celebrate]);
 
-  if (isLoading || !user) {
+  if (isLoading || contentLoading || !user) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-bg">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
@@ -83,7 +83,11 @@ export default function QuizPage({ params }: { params: Promise<{ courseId: strin
     );
   }
 
-  if (!course || !chapter || !baseQuestions) {
+  if (course && !canAccessCourse(courseId)) {
+    return <main className="mx-auto max-w-xl px-4 py-16"><h1 className="text-[22px] font-semibold text-ink">{t.platform.paidAccess}</h1><p className="mt-3 text-muted">{t.platform.noLessonAccess}</p><ButtonLink href={`/courses?subject=${course.subject}`} className="mt-5">{t.platform.choosePlan}</ButtonLink></main>;
+  }
+
+  if (!course || !chapter || !baseQuestions?.length) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-bg px-4 text-center">
         <h1 className="text-[22px] font-semibold text-ink">{t.quiz.noQuiz}</h1>

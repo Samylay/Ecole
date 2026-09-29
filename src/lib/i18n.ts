@@ -21,6 +21,54 @@ export function formatNumber(locale: Locale, value: number): string {
 }
 
 type TranslationKeys = {
+  platform: {
+    brand: string;
+    classEnded: string;
+    programs: string;
+    programsBody: string;
+    noPrograms: string;
+    noProgramsBody: string;
+    requestCash: string;
+    cashInstructions: string;
+    paymentReference: string;
+    activeAccess: string;
+    expiredAccess: string;
+    expires: string;
+    coverage: string;
+    openCourse: string;
+    upcoming: string;
+    noClasses: string;
+    noClassesBody: string;
+    meetChat: string;
+    joinWindow: string;
+    refresh: string;
+    loadError: string;
+    library: string;
+    libraryBody: string;
+    emptyCourse: string;
+    paidAccess: string;
+    choosePlan: string;
+    noPlan: string;
+    studyNotes: string;
+    noRecording: string;
+    viewPdf: string;
+    worksheetLevel: string;
+    worksheetSource: string;
+    homeTitle: string;
+    homeBody: string;
+    parentUnavailable: string;
+    parentBody: string;
+    footerNav: string;
+    noLessonAccess: string;
+    priceChanged: string;
+    pending: string;
+    recordings: string;
+    signInBody: string;
+    recoveryUnavailable: string;
+    sample: string;
+    continue: string;
+    lessonQuestions: string;
+  };
   common: {
     search: string;
     cancel: string;
@@ -250,6 +298,8 @@ type TranslationKeys = {
     langues_etrangeres: string;
   };
   resources: {
+    worksheetDescription: string;
+    worksheetExercises: Record<"ex1" | "ex2" | "ex3" | "ex4" | "ex5" | "ex6" | "ex7" | "ex8" | "ex9" | "ex10" | "ex11" | "ex12" | "ex13", string>;
     navLabel: string;
     eyebrow: string;
     title: string;
@@ -700,6 +750,54 @@ type TranslationKeys = {
 
 const translations: Record<Locale, TranslationKeys> = {
   fr: {
+    platform: {
+      "brand": "layaida",
+      "classEnded": "Cours terminé",
+      "programs": "Matières et abonnements",
+      "programsBody": "Choisis une formule pour accéder aux cours en direct, aux enregistrements et aux supports de la matière.",
+      "noPrograms": "Aucun abonnement proposé pour le moment",
+      "noProgramsBody": "Les fiches de mathématiques restent accessibles gratuitement ci-dessous.",
+      "requestCash": "Demander un paiement en espèces",
+      "cashInstructions": "Règle le montant auprès de l’école en indiquant la référence ci-dessous. L’administration active ton accès après confirmation du paiement.",
+      "paymentReference": "Référence de paiement",
+      "activeAccess": "Accès actif",
+      "expiredAccess": "Accès expiré",
+      "expires": "Accès jusqu’au {date}",
+      "coverage": "{months} mois d’accès",
+      "openCourse": "Ouvrir le cours",
+      "upcoming": "Mes cours en direct",
+      "noClasses": "Aucun cours en direct prévu",
+      "noClassesBody": "Tes cours programmés apparaîtront ici dès que ton enseignant les ajoutera.",
+      "meetChat": "La vidéo et le chat du direct sont accessibles dans Google Meet. Les questions sur les supports peuvent être posées dans la leçon.",
+      "joinWindow": "Connexion ouverte 15 min avant le cours",
+      "refresh": "Actualiser mes accès",
+      "loadError": "Impossible de charger les données. Réessaie.",
+      "library": "Supports et exercices",
+      "libraryBody": "Ouvre une fiche ou retrouve les supports de tes matières.",
+      "emptyCourse": "Les supports de ce cours ne sont pas encore disponibles.",
+      "paidAccess": "Abonnement requis",
+      "choosePlan": "Voir les abonnements de cette matière",
+      "noPlan": "Cette matière n’est pas encore ouverte aux inscriptions.",
+      "studyNotes": "Points à retenir",
+      "noRecording": "Support de cours",
+      "viewPdf": "Ouvrir le PDF",
+      "worksheetLevel": "Mathématiques · 3e année secondaire · Document en arabe",
+      "worksheetSource": "Document fourni par l’école, conservé dans son format original.",
+      "homeTitle": "Tes cours en direct, tes supports, au même endroit.",
+      "homeBody": "Inscris-toi à une matière, retrouve les prochains directs et travaille avec les documents de ton enseignant.",
+      "parentUnavailable": "Le suivi d’un enfant n’est pas encore disponible.",
+      "parentBody": "Aucun compte enfant n’est relié à ce compte. Tu peux consulter les matières et les fiches disponibles.",
+      "footerNav": "Liens utiles",
+      "noLessonAccess": "Inscris-toi à cette matière pour ouvrir ses supports.",
+      "priceChanged": "La formule n’est plus disponible. Actualise les tarifs.",
+      "pending": "Paiement à confirmer",
+      "recordings": "Cours et enregistrements",
+      "signInBody": "Connecte-toi pour retrouver tes cours en direct et tes supports.",
+      "recoveryUnavailable": "La connexion par e-mail n’est pas disponible. Utilise ton mot de passe.",
+      "sample": "Fiche gratuite",
+      "continue": "Reprendre le cours",
+      "lessonQuestions": "Questions sur le cours"
+},
     common: {
       search: "Rechercher",
       cancel: "Annuler",
@@ -1065,6 +1163,22 @@ const translations: Record<Locale, TranslationKeys> = {
       langues_etrangeres: "Langues étrangères",
     },
     resources: {
+      worksheetDescription: "13 exercices sur les fonctions exponentielles : calculs, équations, limites, dérivées et étude de fonctions.",
+      worksheetExercises: {
+      "ex1": "Simplifier des expressions avec exponentielles",
+      "ex2": "Démontrer des identités avec eˣ",
+      "ex3": "Étudier la parité de f(x) = (eˣ-1)/(eˣ+1)",
+      "ex4": "Étudier f(x) = (3eˣ-1)/(eˣ+1)",
+      "ex5": "Résoudre des équations exponentielles",
+      "ex6": "Résoudre des inéquations exponentielles",
+      "ex7": "Résoudre des systèmes d'équations exponentielles",
+      "ex8": "Calculer des limites en +∞ et -∞",
+      "ex9": "Calculer des limites remarquables",
+      "ex10": "Calculer des dérivées de fonctions exponentielles",
+      "ex11": "Résoudre des équations différentielles y' = ay + b",
+      "ex12": "Étudier une fonction et tracer sa courbe",
+      "ex13": "Lecture graphique : f(x) = (ax+b)eˣ et sa tangente"
+},
       navLabel: "Ressources gratuites",
       eyebrow: "Un support pour tes révisions",
       title: "Commence par une fiche claire",
@@ -1076,7 +1190,7 @@ const translations: Record<Locale, TranslationKeys> = {
       download: "Télécharger la fiche PDF",
       downloadHint: "Le téléchargement démarre directement. Aucun pixel, aucune adresse IP enregistrée.",
       resourceTitle: "Fonctions exponentielles — exercices",
-      resourceDescription: "Une fiche illustrative avec rappels, exercices et espace de travail.",
+      resourceDescription: "13 exercices sur les fonctions exponentielles : calculs, équations, limites, dérivées et étude de fonctions.",
       optionalContact: "Recevoir les prochaines ressources (facultatif)",
       emailLabel: "Adresse e-mail (facultatif)",
       emailHint: "Elle n'est pas enregistrée dans cette version. Elle serait utilisée uniquement avec ton accord.",
@@ -1213,7 +1327,7 @@ const translations: Record<Locale, TranslationKeys> = {
       notFoundBody: "On n'a pas trouvé ce que tu cherches. Elle a peut-être changé d'adresse.",
       notFoundCta: "Retour à l'accueil",
       offlineBanner: "Tu es hors ligne — certaines fonctions sont limitées.",
-      offlineDocsHint: "Les documents téléchargés restent disponibles.",
+      offlineDocsHint: "Retrouve les fichiers téléchargés sur ton appareil.",
       errorTitle: "Quelque chose s'est mal passé",
       errorBody: "Une erreur inattendue est survenue. Réessaie dans un instant.",
       errorRetry: "Réessayer",
@@ -1400,6 +1514,54 @@ const translations: Record<Locale, TranslationKeys> = {
     },
   },
   en: {
+    platform: {
+      "brand": "layaida",
+      "classEnded": "Class ended",
+      "programs": "Subjects and subscriptions",
+      "programsBody": "Choose a plan for live classes, recordings and subject materials.",
+      "noPrograms": "No subscriptions available yet",
+      "noProgramsBody": "The maths worksheets below remain freely available.",
+      "requestCash": "Request cash payment",
+      "cashInstructions": "Pay the school using the reference below. Administration activates your access after confirming payment.",
+      "paymentReference": "Payment reference",
+      "activeAccess": "Active access",
+      "expiredAccess": "Access expired",
+      "expires": "Access until {date}",
+      "coverage": "{months} months of access",
+      "openCourse": "Open course",
+      "upcoming": "My live classes",
+      "noClasses": "No live classes scheduled",
+      "noClassesBody": "Scheduled classes appear here when your teacher adds them.",
+      "meetChat": "Live video and chat are available in Google Meet. Ask questions about materials inside the lesson.",
+      "joinWindow": "Joining opens 15 min before class",
+      "refresh": "Refresh my access",
+      "loadError": "Could not load the data. Try again.",
+      "library": "Materials and exercises",
+      "libraryBody": "Open a worksheet or find your subject materials.",
+      "emptyCourse": "Materials for this course are not available yet.",
+      "paidAccess": "Subscription required",
+      "choosePlan": "View subscriptions for this subject",
+      "noPlan": "Enrolment for this subject is not open yet.",
+      "studyNotes": "Key points",
+      "noRecording": "Course material",
+      "viewPdf": "Open PDF",
+      "worksheetLevel": "Maths · Final year of secondary school · Arabic document",
+      "worksheetSource": "Document supplied by the school, preserved in its original format.",
+      "homeTitle": "Live classes and course materials in one place.",
+      "homeBody": "Subscribe to a subject, find upcoming classes and study with your teacher’s materials.",
+      "parentUnavailable": "Child progress tracking is not available yet.",
+      "parentBody": "No child account is linked to this account. You can browse subjects and available worksheets.",
+      "footerNav": "Useful links",
+      "noLessonAccess": "Subscribe to this subject to open its materials.",
+      "priceChanged": "This plan is no longer available. Refresh the prices.",
+      "pending": "Payment awaiting confirmation",
+      "recordings": "Courses and recordings",
+      "signInBody": "Sign in to find your live classes and course materials.",
+      "recoveryUnavailable": "Email login is unavailable. Use your password.",
+      "sample": "Free worksheet",
+      "continue": "Resume course",
+      "lessonQuestions": "Course questions"
+},
     common: {
       search: "Search",
       cancel: "Cancel",
@@ -1765,6 +1927,22 @@ const translations: Record<Locale, TranslationKeys> = {
       langues_etrangeres: "Foreign languages",
     },
     resources: {
+      worksheetDescription: "13 exercises on exponential functions: calculations, equations, limits, derivatives and function analysis.",
+      worksheetExercises: {
+      "ex1": "Simplify expressions with exponentials",
+      "ex2": "Prove identities with eˣ",
+      "ex3": "Study the parity of f(x) = (eˣ-1)/(eˣ+1)",
+      "ex4": "Study f(x) = (3eˣ-1)/(eˣ+1)",
+      "ex5": "Solve exponential equations",
+      "ex6": "Solve exponential inequalities",
+      "ex7": "Solve systems of exponential equations",
+      "ex8": "Compute limits at +∞ and -∞",
+      "ex9": "Compute standard/remarkable limits",
+      "ex10": "Compute derivatives of exponential functions",
+      "ex11": "Solve differential equations y' = ay + b",
+      "ex12": "Study a function and sketch its curve",
+      "ex13": "Graphical reading: f(x) = (ax+b)eˣ and its tangent"
+},
       navLabel: "Free resources",
       eyebrow: "A useful revision sheet",
       title: "Start with a clear study sheet",
@@ -1776,7 +1954,7 @@ const translations: Record<Locale, TranslationKeys> = {
       download: "Download the PDF sheet",
       downloadHint: "The download starts directly. No pixels and no IP address collection.",
       resourceTitle: "Exponential functions — exercises",
-      resourceDescription: "An illustrative sheet with reminders, exercises, and workspace.",
+      resourceDescription: "13 exercises on exponential functions: calculations, equations, limits, derivatives and function analysis.",
       optionalContact: "Receive future resources (optional)",
       emailLabel: "Email address (optional)",
       emailHint: "It is not saved in this version. It would only be used with your consent.",
@@ -1913,7 +2091,7 @@ const translations: Record<Locale, TranslationKeys> = {
       notFoundBody: "We couldn't find what you're looking for. It may have moved.",
       notFoundCta: "Back to home",
       offlineBanner: "You're offline — some features are limited.",
-      offlineDocsHint: "Downloaded documents remain available.",
+      offlineDocsHint: "Find downloaded files on your device.",
       errorTitle: "Something went wrong",
       errorBody: "An unexpected error occurred. Try again in a moment.",
       errorRetry: "Retry",
@@ -2100,6 +2278,54 @@ const translations: Record<Locale, TranslationKeys> = {
     },
   },
   ar: {
+    platform: {
+      "brand": "العيايدة",
+      "classEnded": "انتهت الحصة",
+      "programs": "المواد والاشتراكات",
+      "programsBody": "اختر اشتراكاً للحصص المباشرة والتسجيلات ووثائق المادة.",
+      "noPrograms": "لا توجد اشتراكات متاحة حالياً",
+      "noProgramsBody": "تبقى أوراق تمارين الرياضيات أدناه متاحة مجاناً.",
+      "requestCash": "طلب الدفع نقداً",
+      "cashInstructions": "ادفع لدى المدرسة مع ذكر المرجع أدناه. تُفعّل الإدارة وصولك بعد تأكيد الدفع.",
+      "paymentReference": "مرجع الدفع",
+      "activeAccess": "الاشتراك فعّال",
+      "expiredAccess": "انتهى الاشتراك",
+      "expires": "الاشتراك حتى {date}",
+      "coverage": "وصول لمدة {months} أشهر",
+      "openCourse": "فتح الدرس",
+      "upcoming": "حصصي المباشرة",
+      "noClasses": "لا توجد حصص مباشرة مبرمجة",
+      "noClassesBody": "تظهر الحصص المبرمجة هنا عندما يضيفها أستاذك.",
+      "meetChat": "الفيديو والمحادثة المباشرة متاحان في Google Meet. يمكنك طرح أسئلة حول الوثائق داخل الدرس.",
+      "joinWindow": "يفتح الانضمام قبل الحصة بـ 15 دقيقة",
+      "refresh": "تحديث اشتراكاتي",
+      "loadError": "تعذّر تحميل البيانات. أعد المحاولة.",
+      "library": "الوثائق والتمارين",
+      "libraryBody": "افتح ورقة تمارين أو ابحث عن وثائق موادك.",
+      "emptyCourse": "وثائق هذا الدرس غير متاحة بعد.",
+      "paidAccess": "الاشتراك مطلوب",
+      "choosePlan": "عرض اشتراكات هذه المادة",
+      "noPlan": "التسجيل في هذه المادة غير متاح بعد.",
+      "studyNotes": "نقاط أساسية",
+      "noRecording": "وثيقة الدرس",
+      "viewPdf": "فتح ملف PDF",
+      "worksheetLevel": "رياضيات · السنة الثالثة ثانوي · وثيقة بالعربية",
+      "worksheetSource": "وثيقة قدمتها المدرسة، محفوظة بصيغتها الأصلية.",
+      "homeTitle": "حصصك المباشرة ووثائقك في مكان واحد.",
+      "homeBody": "اشترك في مادة وتابع الحصص المقبلة وراجع وثائق أستاذك.",
+      "parentUnavailable": "متابعة تقدّم الطفل غير متاحة بعد.",
+      "parentBody": "لا يوجد حساب طفل مرتبط بهذا الحساب. يمكنك تصفّح المواد وأوراق التمارين المتاحة.",
+      "footerNav": "روابط مفيدة",
+      "noLessonAccess": "اشترك في هذه المادة لفتح وثائقها.",
+      "priceChanged": "هذا الاشتراك لم يعد متاحاً. حدّث الأسعار.",
+      "pending": "الدفع بانتظار التأكيد",
+      "recordings": "الدروس والتسجيلات",
+      "signInBody": "سجّل الدخول للاطلاع على حصصك المباشرة ووثائقك.",
+      "recoveryUnavailable": "الدخول بالبريد غير متاح. استخدم كلمة المرور.",
+      "sample": "ورقة مجانية",
+      "continue": "متابعة الدرس",
+      "lessonQuestions": "أسئلة حول الدرس"
+},
     common: {
       search: "بحث",
       cancel: "إلغاء",
@@ -2465,6 +2691,22 @@ const translations: Record<Locale, TranslationKeys> = {
       langues_etrangeres: "لغات أجنبية",
     },
     resources: {
+      worksheetDescription: "13 تمريناً حول الدوال الأسية: الحساب والمعادلات والنهايات والمشتقات ودراسة الدوال.",
+      worksheetExercises: {
+      "ex1": "تبسيط عبارات أسية",
+      "ex2": "برهنة متطابقات بدالة eˣ",
+      "ex3": "دراسة زوجية الدالة f(x) = (eˣ-1)/(eˣ+1)",
+      "ex4": "دراسة الدالة f(x) = (3eˣ-1)/(eˣ+1)",
+      "ex5": "حل معادلات أسية",
+      "ex6": "حل متراجحات أسية",
+      "ex7": "حل جمل معادلات أسية",
+      "ex8": "حساب نهايات عند +∞ و-∞",
+      "ex9": "حساب نهايات مميزة",
+      "ex10": "حساب مشتقات دوال أسية",
+      "ex11": "حل معادلات تفاضلية y' = ay + b",
+      "ex12": "دراسة دالة ورسم منحناها",
+      "ex13": "قراءة بيانية: f(x) = (ax+b)eˣ ومماسها"
+},
       navLabel: "موارد مجانية",
       eyebrow: "ورقة مفيدة للمراجعة",
       title: "ابدأ بملخص واضح",
@@ -2476,7 +2718,7 @@ const translations: Record<Locale, TranslationKeys> = {
       download: "تحميل ورقة PDF",
       downloadHint: "يبدأ التحميل مباشرة. لا نستخدم بكسلات التتبع ولا نجمع عنوان IP.",
       resourceTitle: "الدوال الأسية — تمارين",
-      resourceDescription: "ورقة تجريبية تتضمن تذكيرات وتمارين ومساحة للعمل.",
+      resourceDescription: "13 تمريناً حول الدوال الأسية: الحساب والمعادلات والنهايات والمشتقات ودراسة الدوال.",
       optionalContact: "تلقي الموارد القادمة (اختياري)",
       emailLabel: "البريد الإلكتروني (اختياري)",
       emailHint: "لا يتم حفظه في هذه النسخة. سيُستخدم فقط بموافقتك.",
@@ -2613,7 +2855,7 @@ const translations: Record<Locale, TranslationKeys> = {
       notFoundBody: "لم نجد ما تبحث عنه. ربما تغيّر عنوانها.",
       notFoundCta: "العودة للرئيسية",
       offlineBanner: "أنت غير متصل — بعض الميزات محدودة.",
-      offlineDocsHint: "الوثائق المحمّلة تبقى متاحة.",
+      offlineDocsHint: "ابحث عن الملفات المحمّلة على جهازك.",
       errorTitle: "حدث خطأ ما",
       errorBody: "وقع خطأ غير متوقع. حاول مجدداً بعد قليل.",
       errorRetry: "إعادة المحاولة",

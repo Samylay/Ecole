@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { NextResponse } from "next/server";
 import { findUserByEmail } from "@/lib/server/db";
 import { createEmailToken } from "@/lib/server/db";
-import { sendMail } from "@/lib/server/mailer";
+import { sendMail, devMailLogEnabled } from "@/lib/server/mailer";
 import { isRateLimited, clientIp } from "@/lib/server/rateLimit";
 
 // T7-3: passwordless login — issue a 15-minute single-use magic link.
@@ -15,6 +15,7 @@ function hashToken(token: string): string {
 }
 
 export async function POST(request: Request) {
+  if (devMailLogEnabled()) return NextResponse.json({ success: false, error: "email_unavailable" }, { status: 503 });
   if (isRateLimited(`magic:${clientIp(request)}`, 5, 5 * 60 * 1000)) {
     return NextResponse.json({ success: false, error: "rate_limited" }, { status: 429 });
   }

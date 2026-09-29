@@ -9,7 +9,6 @@ import {
   getCourse as getSeedCourse,
   getLesson as getSeedLesson,
   getQuiz as getSeedQuiz,
-  chapterHasQuiz as seedChapterHasQuiz,
   getExamQuestionPool as getSeedExamQuestionPool,
   type Course,
   type Level,
@@ -20,6 +19,8 @@ type ContentContextValue = {
   courses: Course[];
   quizzes: Record<string, Record<string, QuizQuestion[]>>;
   loading: boolean;
+  isFreeCourse: (id: string) => boolean;
+  canAccessCourse: (id: string) => boolean;
   getCourse: (id: string) => Course | undefined;
   getLesson: (courseId: string, lessonId: string) => ReturnType<typeof getSeedLesson>;
   getAllLessons: typeof getSeedAllLessons;
@@ -38,6 +39,7 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
   const [archivedIds, setArchivedIds] = useState<Set<string>>(() => readPersistedSet("archived"));
   const [databaseIds, setDatabaseIds] = useState<Set<string>>(() => readPersistedSet("database"));
   const [loading, setLoading] = useState(true);
+  const [accessibleIds, setAccessibleIds] = useState<Set<string>>(new Set());
   const requestVersion = useRef(0);
 
   const refresh = useCallback(async (): Promise<void> => {
@@ -64,6 +66,7 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
         return !nextDatabase.has(course.id) ? (getSeedCourse(course.id) ?? course) : course;
       });
       setCourses(nextCourses);
+      setAccessibleIds(new Set(protectedById.keys()));
       setQuizzes(payload.protectedQuizzes ?? {});
       setArchivedIds(nextArchived);
       setDatabaseIds(nextDatabase);
@@ -81,6 +84,7 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
     requestVersion.current += 1;
     setCourses((current) => current.map((course) => databaseIds.has(course.id) ? stripCourseAssets(course) : course));
     setQuizzes({});
+    setAccessibleIds(new Set());
     void refresh();
     // Refresh when auth changes, not when the refresh function's cached
     // boundary state changes during the same request.
@@ -104,7 +108,7 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
     };
     const getQuiz = (courseId: string, chapterId: string) => quizzes[courseId]?.[chapterId]
       ?? (databaseIds.has(courseId) ? null : getSeedQuiz(courseId, chapterId));
-    const chapterHasQuiz = (courseId: string, chapterId: string) => Boolean(getQuiz(courseId, chapterId)?.length) || seedChapterHasQuiz(courseId, chapterId);
+    const chapterHasQuiz = (courseId: string, chapterId: string) => Boolean(getQuiz(courseId, chapterId)?.length);
     const getExamQuestionPool = (level: Level) => {
       const pool = courses.flatMap((course) => course.level === level
         ? course.chapters.flatMap((chapter) => (getQuiz(course.id, chapter.id) ?? []).map((question) => ({ courseId: course.id, chapterId: chapter.id, question })))
@@ -115,6 +119,8 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
       courses,
       quizzes,
       loading,
+      isFreeCourse: (id) => !databaseIds.has(id) && Boolean(getSeedCourse(id)),
+      canAccessCourse: (id) => accessibleIds.has(id) || (!databaseIds.has(id) && Boolean(getSeedCourse(id))),
       getCourse,
       getLesson,
       getAllLessons: getSeedAllLessons,
@@ -123,7 +129,7 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
       getExamQuestionPool,
       refresh,
     };
-  }, [courses, quizzes, archivedIds, databaseIds, loading, refresh]);
+  }, [courses, quizzes, archivedIds, databaseIds, accessibleIds, loading, refresh]);
 
   return <ContentContext.Provider value={value}>{children}</ContentContext.Provider>;
 }

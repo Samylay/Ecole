@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
       "img-src 'self' data:",
       "font-src 'self'",
       "connect-src 'self'",
-      "frame-src https://www.youtube.com",
+      "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -64,6 +64,14 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy",
             value: csp,
           },
+        ],
+      },
+      {
+        // Public worksheets can be previewed by this app's PDF iframe.
+        source: "/documents/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "default-src 'self'; frame-ancestors 'self'; base-uri 'self'" },
         ],
       },
     ];

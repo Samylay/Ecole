@@ -34,18 +34,16 @@ export function LiveSessionLink({ livestreamUrl, scheduledAt, className = "" }: 
     now !== null && validSchedule && now >= scheduledTime - EARLY_JOIN_MS && now <= scheduledTime + LATE_JOIN_MS
   );
 
-  if (!canJoin) return null;
-
   const formattedSchedule = validSchedule
     ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(scheduledTime)
     : null;
 
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
-      <ButtonLink href={livestreamUrl} target="_blank" rel="noopener noreferrer" className="min-h-11">
+      {canJoin ? <ButtonLink href={livestreamUrl} target="_blank" rel="noopener noreferrer" className="min-h-11">
         <Video className="h-4 w-4" aria-hidden="true" />
         {t.live.joinLive}
-      </ButtonLink>
+      </ButtonLink> : <span className="rounded-pill bg-mist px-4 py-3 text-[13px] font-medium text-muted">{validSchedule && now !== null && now > scheduledTime + LATE_JOIN_MS ? t.platform.classEnded : t.platform.joinWindow}</span>}
       {formattedSchedule && (
         <span className="flex items-center gap-1.5 text-[13px] text-muted">
           <Calendar className="h-4 w-4" aria-hidden="true" />

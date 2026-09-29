@@ -44,8 +44,7 @@ export function Navbar() {
   const links = user
     ? [
         { href: "/dashboard", label: t.nav.dashboard },
-        { href: "/courses", label: t.nav.courses },
-        { href: "/resources", label: t.nav.resources },
+        { href: "/courses", label: t.platform.programs },
         { href: "/my-courses", label: t.nav.myCourses },
         { href: "/profile", label: t.nav.profile },
         ...(user.role === "teacher" || user.role === "admin"
@@ -55,7 +54,7 @@ export function Navbar() {
       ]
     : [
         { href: "/", label: t.nav.home },
-        { href: "/courses", label: t.nav.courses },
+        { href: "/courses", label: t.platform.programs },
         { href: "/resources", label: t.nav.resources },
       ];
 
@@ -64,20 +63,20 @@ export function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href={user ? "/dashboard" : "/"} className="flex items-center gap-2" aria-label="Layaida">
+          <Link href={user ? "/dashboard" : "/"} className="flex min-h-11 items-center gap-2" aria-label={t.platform.brand}>
             <Image src="/logo.png" alt="" width={32} height={32} className="rounded-chip" />
-            <span className="text-[17px] font-semibold lowercase text-ink">layaida</span>
+            <span className="text-[17px] font-semibold lowercase text-ink">{t.platform.brand}</span>
           </Link>
 
           {/* Desktop nav pills */}
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 xl:flex">
             {links.map((link) => (
               <NavPill key={link.href} href={link.href} label={link.label} active={pathname === link.href} />
             ))}
           </div>
 
           {/* Right side */}
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-2 xl:flex">
             {/* Language switcher */}
             <div className="relative" ref={langMenuRef}>
               <button
@@ -151,7 +150,7 @@ export function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="flex h-11 w-11 items-center justify-center rounded-pill text-slate transition-[background-color,transform] duration-[var(--duration-base)] ease-[var(--ease-out-custom)] hover:bg-mist active:scale-[0.98] md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-pill text-slate transition-[background-color,transform] duration-[var(--duration-base)] ease-[var(--ease-out-custom)] hover:bg-mist active:scale-[0.98] xl:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.common.closeMenu : t.common.openMenu}
@@ -163,7 +162,7 @@ export function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="border-t border-border bg-surface md:hidden">
+        <div className="border-t border-border bg-surface xl:hidden">
           <div className="space-y-1 px-4 py-3">
             {links.map((link) => (
               <Link
