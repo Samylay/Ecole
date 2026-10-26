@@ -111,7 +111,7 @@
     `LAYAIDA_SMTP_*` to the systemd unit or an operator-managed secrets file)
     and restart the service themselves; an agent can then verify a real send
     once that's done. No code or service state changed; tree left clean.
-- [ ] **Q7 / P8-F — create/connect the Chargily account and verify
+- [ ] **NEEDS-USER: Q7 / P8-F — create/connect the Chargily account and verify
   - SAMY 2026-09-08: approved
   its live sandbox contract.** Cash remains the working fallback.
   - BLOCKED 2026-09-12 (autoloop, first formal attempt): "approved" authorizes
@@ -133,7 +133,7 @@
     credentials (e.g. via an operator-managed secrets file), after which an
     agent could wire and verify the live contract. No code changed; tree left
     clean.
-- [ ] **Q8 — Launch operations closure.** Set a real contact channel for data
+- [ ] **NEEDS-USER: Q8 — Launch operations closure.** Set a real contact channel for data
   - SAMY 2026-09-14: approved
   rights, confirm the Prometheus target is loaded, and decide validation,
   error-tracking, and DB-backup cadence/retention.
@@ -156,7 +156,7 @@
     specifics for the other two (so this can run as one task, or be split
     into separate autoloop-safe/NEEDS-USER sub-tasks), or split Q8 the same
     way P4-T2 eventually was. No code changed; tree left clean.
-- [ ] **Q9 / P9-T3/T4 — choose recorded-video hosting.** Pick managed
+- [ ] **NEEDS-USER: Q9 / P9-T3/T4 — choose recorded-video hosting.** Pick managed
   - SAMY 2026-09-08: approved
   video upload or unlisted YouTube, then implement subject replay.
   - BLOCKED 2026-09-14 (autoloop, first formal attempt): re-checked Q6/Q7/Q8
@@ -185,7 +185,7 @@
     (forbidden unattended per CLAUDE.md) or silently assuming "stay on
     YouTube" on Samy's behalf for a decision his own roadmap text still
     marks open. No code changed; tree left clean.
-- [ ] **Q10 / P8-I — produce real pilot videos, PDFs, and reviewed
+- [ ] **NEEDS-USER: Q10 / P8-I — produce real pilot videos, PDFs, and reviewed
   - SAMY 2026-09-08: approved
   quizzes.**
 - [ ] **Q11 / P8-G — Enforce account-sharing policy.** Warn, then email step-up,
