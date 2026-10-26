@@ -90,8 +90,9 @@
     forbidden by CLAUDE.md. Recommend Samy resolve Q6 and specify a cadence/
     template (e.g. as a NEEDS-USER decision note) before this can run. No code
     changed; tree left clean.
-- [ ] **Q6 / P8-E — install real SMTP credentials in the service.**
+- [ ] **Q6 / P8-E — NEEDS-USER (deferred) install real SMTP credentials in the service.**
   - SAMY 2026-09-08: approved
+  - SAMY 2026-10-26: deferred. Mail stays in dev-log mode until Samy picks an SMTP provider. NEEDS-USER in the title keeps autoloop off this task; remove it to resume.
   - BLOCKED 2026-09-10 (autoloop, first formal attempt): "approved" authorizes
     doing this, but it isn't the credential itself — no `LAYAIDA_SMTP_HOST/
     PORT/USER/PASS` value has been provided anywhere an agent can read. This
