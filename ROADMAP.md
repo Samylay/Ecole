@@ -188,7 +188,7 @@
 - [ ] **NEEDS-USER: Q10 / P8-I — produce real pilot videos, PDFs, and reviewed
   - SAMY 2026-09-08: approved
   quizzes.**
-- [ ] **Q11 / P8-G — Enforce account-sharing policy.** Warn, then email step-up,
+- [ ] **NEEDS-USER: Q11 / P8-G — Enforce account-sharing policy.** Warn, then email step-up,
   then lock/recovery, using the existing detection signals.
   - BLOCKED 2026-10-27 (autoloop, first formal attempt): the only existing
     signal is `countDistinctActiveDevices` in `src/lib/server/risk.ts`, whose own
