@@ -190,6 +190,21 @@
   quizzes.**
 - [ ] **Q11 / P8-G — Enforce account-sharing policy.** Warn, then email step-up,
   then lock/recovery, using the existing detection signals.
+  - BLOCKED 2026-10-27 (autoloop, first formal attempt): the only existing
+    signal is `countDistinctActiveDevices` in `src/lib/server/risk.ts`, whose own
+    comment says the count "must not block a learner" and is notice-only. Each
+    enforcement stage needs something forbidden or undecided unattended. (1) Email
+    step-up needs a new `email_tokens.purpose` value, but the table's
+    `CHECK (purpose IN ('magic_login','account_activation'))` in `db.ts` cannot be
+    ALTERed, so it means a table rebuild on a live-DB schema (migration, forbidden
+    unattended). (2) Lock/recovery needs a persistent lock state (a new column or
+    table on `users`/`sessions`), also a migration. (3) No threshold (N devices,
+    window, warn-to-lock ladder) or recovery owner (staff, parent, email) is decided
+    anywhere; inventing one is forbidden, and a wrong lock can permanently lock out
+    children (P6-T10 note). Recommend Samy decide the thresholds and recovery path
+    and approve the additive migration so it can run attended, or split off a
+    warn-only stage (profile notice from the existing signal) as its own task.
+    No code changed; tree left clean.
 - [ ] **Q12 / T7-9 — Exercise sheets, manual grading, then optional OCR.** OCR
   - SAMY 2026-09-08: approved
   provider remains a later NEEDS-USER decision.
@@ -579,6 +594,7 @@ under each are called out explicitly and can proceed without waiting.
 
 ## Log
 
+- 2026-10-27 (autoloop) — Q11 BLOCKED (first formal attempt). Q1-Q5b done; Q6-Q10 carry NEEDS-USER in the title, so Q11 is the first eligible task. Existing signal is notice-only (`risk.ts`); email step-up and lock/recovery each need a schema migration (`email_tokens.purpose` CHECK rebuild, persistent lock state) and undecided thresholds/recovery owner. Added the task's first inline BLOCKED note. No code changed; tree left clean.
 - 2026-09-30 (user-requested implementation) — Audited the full learner route set and made subject subscriptions, cash requests/admin confirmation, authorized Meet schedules, recordings and material downloads the primary path. Added public programme/current-user access projections and transactional cash requests using existing tables. Removed fabricated social proof, demo videos/documents, unsupported notification controls and the transcript dead end; preserved existing IDs, progress, accounts and the Nord Campus design. Maths discovery/dashboard/Resources link the original homework PDF without a contact form. Fixed PDF framing/offline fallback and the test runner's worker-triggered database deletion. `npm run typecheck && npm run test:e2e` passed, including its isolated `build:verify` and 11/11 browser checks (admin UI confirmation, access expiry/privacy, retired-plan rollback, Q&A, actual PDF/checklist, mobile/Arabic, existing regressions). Full findings and external prerequisites: `docs/PLATFORM_AUDIT.md`. No production DB, deployment build, service, credentials or commercial decisions changed.
 
 - 2026-09-14 (autoloop) — Q9 BLOCKED (first formal attempt). Re-checked Q6/Q7/Q8 first: all three unchanged since their 2026-09-10/09-12/09-13 notes (`ls -la .env*` still empty, `grep -i env ~/infra/systemd/ecole.service` still only `NODE_ENV`/`LAYAIDA_DB`, no `LAYAIDA_SMTP_*`/`CHARGILY_*`; Chargily account still doesn't exist; Prometheus's `ecole` target confirmed still up via `curl localhost:9090/api/v1/targets`, but Footer's contact link is still `href: "#"` and no validation/error-tracking/backup decision exists in the roadmap) — wrote nothing new for any of the three per the "unchanged cause is silence" rule. Landed on Q9, the next unchecked task without its own BLOCKED note. Its own opening clause is "Pick managed video upload or unlisted YouTube" — a real commercial/vendor decision (research in `.scratch/live-replay/assets/video-storage-research.md` names a paid Bunny Stream + Cloudflare R2 option against free unlisted YouTube), and P9-T4's own text still calls this an open "Décision de Samy." `grep -rn "managed video\|Bunny\|Cloudflare Stream\|video host" ROADMAP.md` confirms no such pick has ever been recorded — only the research and the still-open question. "SAMY 2026-09-08: approved" authorizes doing this task but doesn't itself answer which hosting option to build against, the same bare-verdict pattern P4-T2 and P8-B hit before Samy supplied the missing specifics. Picking either option unattended would mean adding a new paid-vendor dependency (forbidden unattended) or silently deciding "stay on YouTube" on Samy's behalf. Added the task's first inline BLOCKED note. No code changed; tree left clean.
