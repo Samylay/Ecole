@@ -208,6 +208,7 @@
 - [ ] **Q12 / T7-9 — Exercise sheets, manual grading, then optional OCR.** OCR
   - SAMY 2026-09-08: approved
   provider remains a later NEEDS-USER decision.
+  - BLOCKED 2026-10-28 (autoloop, first formal attempt): Q6-Q11 carry NEEDS-USER, so Q12 is the first eligible task. `grep -in "exercise\|upload" src/lib/server/db.ts` is empty and no route under `src/app/api` reads `formData()`, so nothing exists yet. v1 needs new tables (exercise sheets, student scan submissions, grades), which is a schema migration, forbidden unattended. It also needs a place to store uploaded scans (a storage location, size limits and retention for children's work), which is undecided; inventing one is forbidden. Recommend Samy approve the additive tables and pick scan storage/retention so it can run attended. No code changed; tree left clean.
 - [ ] **Q13 / P6-T15 — approve publication/soft-delete migration.**
   - SAMY 2026-09-08: approved
   Add publication state and retention-aware deletion without breaking stable
@@ -594,6 +595,7 @@ under each are called out explicitly and can proceed without waiting.
 
 ## Log
 
+- 2026-10-28 (autoloop) - Q12 BLOCKED (first formal attempt). Exercise sheets need new tables (migration) and an undecided scan-storage/retention policy. Added the task's first inline BLOCKED note. No code changed; tree left clean.
 - 2026-10-27 (autoloop) — Q11 BLOCKED (first formal attempt). Q1-Q5b done; Q6-Q10 carry NEEDS-USER in the title, so Q11 is the first eligible task. Existing signal is notice-only (`risk.ts`); email step-up and lock/recovery each need a schema migration (`email_tokens.purpose` CHECK rebuild, persistent lock state) and undecided thresholds/recovery owner. Added the task's first inline BLOCKED note. No code changed; tree left clean.
 - 2026-09-30 (user-requested implementation) — Audited the full learner route set and made subject subscriptions, cash requests/admin confirmation, authorized Meet schedules, recordings and material downloads the primary path. Added public programme/current-user access projections and transactional cash requests using existing tables. Removed fabricated social proof, demo videos/documents, unsupported notification controls and the transcript dead end; preserved existing IDs, progress, accounts and the Nord Campus design. Maths discovery/dashboard/Resources link the original homework PDF without a contact form. Fixed PDF framing/offline fallback and the test runner's worker-triggered database deletion. `npm run typecheck && npm run test:e2e` passed, including its isolated `build:verify` and 11/11 browser checks (admin UI confirmation, access expiry/privacy, retired-plan rollback, Q&A, actual PDF/checklist, mobile/Arabic, existing regressions). Full findings and external prerequisites: `docs/PLATFORM_AUDIT.md`. No production DB, deployment build, service, credentials or commercial decisions changed.
 
