@@ -1,5 +1,7 @@
 # Roadmap — Ecole (Layaida)
 
+PARKED: 2026-11-02, Samy parked Ecole. The nightly autoloop skips it. Delete this line to resume.
+
 > Executor contract: each night an unattended Sonnet agent (`claude -p`, cwd = this repo) picks the FIRST unchecked task under **Current execution queue**, does ONLY that task, verifies it per the task's Verify note, commits with an `autoloop:` prefix (one logical change per commit, never leave the tree dirty), then ticks the checkbox adding the date and a one-line result, and appends details to ## Log. If verification fails: revert, leave unchecked, add a `BLOCKED:` note. Tasks marked **NEEDS-USER** are decisions/credentials only Samy can provide — never attempt them unattended. Checkboxes elsewhere are historical evidence, not the active queue.
 
 ## Context for the executor
