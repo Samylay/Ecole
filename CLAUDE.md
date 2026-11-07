@@ -2,7 +2,7 @@
 
 ## Purpose / state
 - Trilingual (fr/en/ar) e-learning platform; « Nord Campus » redesign shipped 2026-07-08 — all 12+ screens exist, light+dark, full RTL.
-- Data is intentionally **mock/local** in Phase 1 (courses in `src/lib/data.ts`, auth hardcoded, learner state in localStorage). Phases 2+ replace it task by task — don't "fix" mock data ahead of the phase gates.
+- Data is server-side in SQLite since 2026-09-06 (auth, enrolments, content, mirrored progress); `src/lib/data.ts` is the legacy fallback. See ROADMAP "Data model".
 
 ## Essential files
 - @ROADMAP.md — executor contract, phased task queue, NEEDS-USER gates.
@@ -12,7 +12,7 @@
 ## Constraints (MUST NOT)
 - Never ship a user-visible string outside `src/lib/i18n.ts`; all three locales required (the `TranslationKeys` type enforces it) — except dev-only console/log text.
 - No physical directional Tailwind utilities (`ml-/mr-/pl-/pr-/text-left/right`); logical only (`ms-/me-/ps-/pe-/text-start/end`). Directional icons mirror under RTL (`dir === "rtl"` → `-scale-x-100`).
-- No raw hex in components — design tokens only. No new dependency without Samy (NEEDS-USER task).
+- No raw hex in components — design tokens only. New dependencies follow the constitution (committed lockfile + clean audit), not NEEDS-USER.
 - Wordmark in Arabic stays العيايدة.
 
 ## Conventions
