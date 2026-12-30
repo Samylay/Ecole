@@ -473,7 +473,7 @@ onboarding, passwordless, and step-up.
 
 State: Phases 1-7 shipped and deployed (see git log; T7-1..T7-8 done incl.
 swarm wave). Live at ecole.samylayaida.com via ecole.service on 127.0.0.1:3002.
-Samy is admin ([redacted-email]). Password login still works; magic
+Samy is admin (the admin address is not recorded in this public repo). Password login still works; magic
 links live but emails log to journalctl until SMTP creds are set.
 
 ### New product decision (Samy, 2026-08-22) — pricing model
@@ -507,7 +507,7 @@ SUBSCRIPTION-based, not one-time-per-course:
 
 State: Phases 1-7 shipped and deployed (see git log; T7-1..T7-8 done incl.
 swarm wave). Live at ecole.samylayaida.com via ecole.service on 127.0.0.1:3002.
-Samy is admin ([redacted-email]). Password login still works; magic
+Samy is admin (the admin address is not recorded in this public repo). Password login still works; magic
 links live but emails log to journalctl until SMTP creds are set.
 
 ### New product decision (Samy, 2026-08-22) — pricing model
